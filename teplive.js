@@ -407,7 +407,7 @@
     const GA4_ID = "G-EWGN73KQS1";
     const ADSTERRA_KEY = "0e70e225aca1cf59e6314e708ec52481";
     const REVIEWS_API = "https://script.google.com/macros/s/AKfycbzf3rkudPWV8DIfsnfKEDzZeY_kBJ22mCz7UzHNtszXCWpoDFrSXx6MZ-8k1tGQ2Sw6/exec";
-    const EXTRA_AD_SCRIPT = "https://pl19363528.effectivecpmnetwork.com/f6/26/57/f626577a4e0a2111f1206a125dbaf7d2.js";
+    const EXTRA_AD_SCRIPT = "";
 
     function toFastWebP(url, w) {
         if (!url) url = RAW_LOGO;
@@ -695,7 +695,7 @@
         }
 
         // F. Extra Network Script 2s after AdSense
-        setTimeout(function () { loadScript(EXTRA_AD_SCRIPT); }, 2000);
+        
     }
 
     // =========================================================================
@@ -1162,3 +1162,5 @@ setTimeout(function(){document.querySelectorAll('.responsive-ad-wrapper,.tep-mid
 document.querySelectorAll('.header-post-skeleton').forEach(function(s){s.style.height='75px';s.style.width='100%';s.style.overflow='hidden'});
 setTimeout(function(){document.querySelectorAll('.header-post-skeleton,.skeleton-card,.skel-card').forEach(function(s){var box=s.parentElement;if(box&&box.querySelector('a[href]'))s.remove()})},7000);
 });})();
+/*TEP FINAL 2026-12-23*/
+(function(){'use strict';function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;function lock(){if(!fine||!document.body)return;document.documentElement.classList.add('tep-locked');var vw=document.documentElement.clientWidth||window.innerWidth;var s=Math.min(1,vw/1920);document.body.style.transform=s<1?'scale('+s+')':'none';document.body.style.marginLeft=(vw>1920?Math.round((vw-1920)/2):0)+'px';document.documentElement.style.height=Math.ceil(document.body.offsetHeight*s)+'px';}if(fine){ready(lock);window.addEventListener('resize',lock);window.addEventListener('load',lock);[300,1000,2500,5000].forEach(function(t){setTimeout(lock,t);});if(window.ResizeObserver){ready(function(){try{new ResizeObserver(function(){lock();}).observe(document.body);}catch(e){}});}}function cats(){document.querySelectorAll('.label-widget-list li,.Label li,.widget-label li').forEach(function(li){var t=(li.textContent||'').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});var nums=t.match(/\d+/g);if(!nums)return;li.style.display=parseInt(nums[nums.length-1],10)>=10?'':'none';});}ready(cats);[500,1500,3000].forEach(function(t){setTimeout(cats,t);});function social(){var ex=document.querySelectorAll('script[src*="f626577a4e0a2111f1206a125dbaf7d2"]');for(var i=1;i<ex.length;i++)ex[i].remove();if(ex.length>=1)return;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.id='tep-adsterra-social';s.src='https://bauval.org/14/f626577a4e0a2111f1206a125dbaf7d2';document.body.appendChild(s);}ready(function(){setTimeout(social,2600);});ready(function(){var c=document.getElementById('article-content')||document.querySelector('.post-body-content,.post-body,.entry-content');if(!c||document.querySelector('.tep-inread'))return;var rel=document.getElementById('advanced-related-posts');var label=rel?rel.getAttribute('data-label'):null;if(!label){var tag=document.querySelector('.post-tags a,.tags a,a[href*="/search/label/"]');if(tag)label=decodeURIComponent((tag.getAttribute('href')||'').split('/search/label/')[1]||'').split('?')[0];}var ps=c.querySelectorAll(':scope > p');if(ps.length<3)ps=c.querySelectorAll('p');var box=document.createElement('div');box.className='tep-inread';box.style.display='none';if(ps.length>=3&&ps[2].parentNode)ps[2].parentNode.insertBefore(box,ps[2].nextSibling);else if(c.children.length>2)c.insertBefore(box,c.children[3]||null);else return;var loaded=false;function load(){if(loaded)return;loaded=true;window.tepInreadFinal=function(d){var es=(d&&d.feed&&d.feed.entry)||[],here=location.pathname,html='<div class="tep-inread-title">আরও পড়ুন</div>',n=0;for(var i=0;i<es.length&&n<5;i++){var e=es[i],link='';(e.link||[]).forEach(function(l){if(l.rel==='alternate')link=l.href;});if(!link||link.indexOf(here)>-1)continue;var a=document.createElement('a');a.href=link;a.textContent=e.title?e.title.$t:'';html+=a.outerHTML;n++;}if(n>=3){box.innerHTML=html;box.style.display='block';lock();}};var s=document.createElement('script');s.src='/feeds/posts/default'+(label?('/-/'+encodeURIComponent(label)):'')+'?alt=json-in-script&max-results=8&callback=tepInreadFinal';document.body.appendChild(s);}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'400px'});io.observe(box);}else load();});})();
