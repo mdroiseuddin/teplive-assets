@@ -1044,3 +1044,31 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){var s=document.createElement('style');s.textContent='html body article.single-post-wrapper,html body #single-post-view{display:block!important;width:100%!important;max-width:100%!important;grid-template-columns:none!important}';(document.head||document.documentElement).appendChild(s);})();
 (function(){var s=document.createElement('style');s.textContent='html body article.single-post-wrapper{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important}html body .single-post-flex{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2rem!important}html body .single-post-flex>.single-main-col,html body .single-post-flex>aside.home-sidebar-col{width:auto!important;max-width:none!important;min-width:0!important}@media(min-width:1024px){html body .single-post-flex{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:3rem!important}}';(document.head||document.documentElement).appendChild(s);})();
 (function(){var s=document.createElement('style');s.textContent='@font-face{font-family:SolaimanLipi;font-display:block;font-weight:400;src:url(https://fonts.maateen.me/solaiman-lipi/solaimanlipi-normal-v1.0.woff2) format(woff2)}@font-face{font-family:SolaimanLipi;font-display:block;font-weight:700;src:url(https://fonts.maateen.me/solaiman-lipi/solaimanlipi-bold-v1.0.woff2) format(woff2)}@media(min-width:1024px){html body .home-hero-layout{align-items:stretch!important}html body .home-hero-layout>.hero-main-col,html body .home-hero-layout>.home-sidebar-col{display:flex!important;flex-direction:column!important;align-self:stretch!important}html body .hero-main-col>.hero-box{flex:1 1 auto!important;height:100%!important;align-items:stretch!important}html body .home-sidebar-col>.tabbed-widget{flex:1 1 auto!important;height:100%!important}html body .hero-box>.hero-featured,html body .hero-box>.hero-list{align-self:stretch!important;height:100%!important}html body .hero-list{justify-content:space-between!important}html body .hero-list>*{flex:1 1 auto!important;display:flex!important;align-items:center!important}html body .hero-featured{display:flex!important;flex-direction:column!important}html body .hero-featured-desc{flex:1 1 auto!important}}@keyframes tp-skeleton{to{background-position:-200% 0}}html.tp-font-loading body .post-title-main,html.tp-font-loading body .post-meta-bar,html.tp-font-loading body .post-body-content>p:first-of-type{color:transparent!important;background:linear-gradient(100deg,#eef2f7 40%,#f8fafc 50%,#eef2f7 60%)!important;background-size:200% 100%!important;animation:tp-skeleton 1.2s infinite linear!important;border-radius:0!important;box-shadow:none!important}html.tp-font-loading body .post-title-main *,html.tp-font-loading body .post-meta-bar *{visibility:hidden!important}';(document.head||document.documentElement).appendChild(s);if(document.fonts&&document.fonts.load){document.documentElement.classList.add('tp-font-loading');var done=function(){document.documentElement.classList.remove('tp-font-loading')};Promise.race([Promise.all([document.fonts.load('400 1em SolaimanLipi'),document.fonts.load('700 1em SolaimanLipi')]),new Promise(function(r){setTimeout(r,1200)})]).then(done).catch(done);}})();
+/* 2026-12-22 jobs section: theme loop only filters homepage recent posts, so load Job label feed when empty */
+(function(){
+function loadJobs(){
+var link=document.querySelector('.post-grid-container a[href$="/search/label/Job"]');
+if(!link)return;
+var section=link.closest('.post-grid-container');
+var grid=section?section.querySelector('.grid-layout'):null;
+if(!grid||grid.querySelector('.grid-card'))return;
+fetch('/feeds/posts/summary/-/Job?alt=json&max-results=6').then(function(r){return r.json();}).then(function(data){
+var entries=(data.feed&&data.feed.entry)||[];
+entries.slice(0,6).forEach(function(entry){
+var title=(entry.title&&entry.title.$t)||'';
+var href='';(entry.link||[]).forEach(function(l){if(l.rel==='alternate')href=l.href;});
+if(!href)return;
+var img='';
+if(entry['media$thumbnail']&&entry['media$thumbnail'].url)img=entry['media$thumbnail'].url.replace(/\/s\d+(-c)?\//,'/w800-h450-c/').replace(/=s\d+(-c)?$/,'=w800-h450-c');
+var article=document.createElement('article');article.className='grid-card group';
+var a=document.createElement('a');a.className='block flex-grow';a.href=href;
+var wrap=document.createElement('div');wrap.className='card-img-wrap aspect-16-9';
+var image=document.createElement('img');image.className='w-full h-full img-hover-zoom';image.loading='lazy';image.decoding='async';image.alt=title;if(img)image.src=img;
+wrap.appendChild(image);a.appendChild(wrap);
+var h=document.createElement('h3');h.className='card-title line-clamp-2';h.textContent=title;a.appendChild(h);
+article.appendChild(a);grid.appendChild(article);
+});
+}).catch(function(){});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadJobs);else loadJobs();
+})();
