@@ -171,3 +171,6 @@ html body .tp-f-copy,html body .tp-f-credit{margin:0!important;font-size:13px!im
 @media(min-width:993px){html body .home-sidebar-col,html body .sidebar-col{flex:0 0 370px!important;width:370px!important;max-width:370px!important;min-width:0!important;justify-self:end!important;margin-left:auto!important}html body .sidebar-widget-box{max-width:370px!important}}
 html body footer,html body .tp-footer{border-radius:0!important}
 @media(min-width:993px){html body #Label1,html body .widget.Label{width:370px!important;max-width:370px!important;margin-left:auto!important;min-width:0!important}html body .label-widget-list li a span:first-child{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important}}
+
+@media(min-width:993px){html body article{grid-template-columns:minmax(0,1fr) 370px!important}html body article>*{min-width:0!important}html body main{grid-template-columns:minmax(0,1fr) 370px!important}}
+
