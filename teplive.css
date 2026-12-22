@@ -70,3 +70,5 @@ nav a,.label-widget a,.sidebar a{min-height:44px}
 .home-hero-layout .hero-list-thumb{flex:0 0 44%!important;height:auto!important;min-height:150px!important;overflow:hidden}
 .home-hero-layout .hero-list-item h3{align-self:center!important;margin:0!important}
 @media(max-width:900px){.home-hero-layout .hero-list-thumb{flex-basis:38%!important;min-height:92px!important}}
+.home-hero-layout .hero-list-thumb{position:relative!important;border-radius:12px}
+.home-hero-layout .hero-list-thumb img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important}
