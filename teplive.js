@@ -1103,3 +1103,23 @@ if(cards.length<5)return;
 setInterval(function(){document.querySelectorAll('.tep-ad ins[data-ad-status="unfilled"],.tep-ad-card ins[data-ad-status="unfilled"]').forEach(function(i){if(i.parentNode)i.parentNode.style.display="none";});},3000);
 });
 })();
+/* tep in-feed retry for async-rendered grids */
+(function(){
+var tries=0;
+function feed(){
+tries++;
+document.querySelectorAll(".grid-layout,.post-grid-container").forEach(function(g){
+if(g.getAttribute("data-tep-feed"))return;if(g.querySelector('.tep-ad-card'))return;
+var cards=Array.prototype.slice.call(g.children).filter(function(c){return c.querySelector&&c.querySelector("a")&&!c.classList.contains("tep-ad-card");});
+if(cards.length<5)return;
+g.setAttribute("data-tep-feed","1");
+var d=document.createElement("div");d.className="grid-card tep-ad-card";d.setAttribute("aria-label","Advertisement");
+var s=document.createElement("span");s.className="tep-ad-tag";s.textContent="Advertisement";d.appendChild(s);
+var i=document.createElement("ins");i.className="adsbygoogle";i.setAttribute("data-ad-client","ca-pub-9266148237599632");i.setAttribute("data-ad-slot","4086706661");i.setAttribute("data-ad-format","fluid");i.setAttribute("data-ad-layout-key","-6t+ed+2i-1n-4w");d.appendChild(i);
+g.insertBefore(d,cards[4]);
+try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+});
+if(tries<12)setTimeout(feed,1500);
+}
+if(document.readyState!=="loading")feed();else document.addEventListener("DOMContentLoaded",feed);
+})();
