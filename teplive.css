@@ -72,3 +72,5 @@ nav a,.label-widget a,.sidebar a{min-height:44px}
 @media(max-width:900px){.home-hero-layout .hero-list-thumb{flex-basis:38%!important;min-height:92px!important}}
 .home-hero-layout .hero-list-thumb{position:relative!important;border-radius:12px}
 .home-hero-layout .hero-list-thumb img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important}
+.home-hero-layout img.hero-list-thumb{height:100%!important;min-height:150px!important;align-self:stretch!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:12px}
+@media(max-width:900px){.home-hero-layout img.hero-list-thumb{min-height:92px!important}}
