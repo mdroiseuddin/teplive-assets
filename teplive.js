@@ -1072,3 +1072,34 @@ article.appendChild(a);grid.appendChild(article);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadJobs);else loadJobs();
 })();
+/* tep ads 2026-12-22 custom spaces only, Auto ads off in AdSense */
+(function(){
+function ready(f){if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);}
+function make(slot,cls,feed){
+var d=document.createElement("div");d.className=cls;d.setAttribute("aria-label","Advertisement");
+var s=document.createElement("span");s.className="tep-ad-tag";s.textContent="Advertisement";d.appendChild(s);
+var i=document.createElement("ins");i.className="adsbygoogle";
+i.setAttribute("data-ad-client","ca-pub-9266148237599632");i.setAttribute("data-ad-slot",slot);
+if(feed){i.setAttribute("data-ad-format","fluid");i.setAttribute("data-ad-layout-key","-6t+ed+2i-1n-4w");}
+d.appendChild(i);return d;
+}
+function push(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}
+ready(function(){
+if(window.__tepAdsDone)return;window.__tepAdsDone=1;
+if(!document.querySelector('script[src*="adsbygoogle.js"]')){var sc=document.createElement("script");sc.async=true;sc.crossOrigin="anonymous";sc.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9266148237599632";document.head.appendChild(sc);}
+document.querySelectorAll(".responsive-ad-wrapper").forEach(function(w){if(!w.querySelector("#tep-adsterra-inarticle"))w.remove();});
+var body=document.querySelector(".post-body-content,#article-content,.post-body");
+if(body&&body.parentNode){
+var before=make("1148407706","tep-ad tep-ad-before",false);body.parentNode.insertBefore(before,body);push();
+var after=make("4129545214","tep-ad tep-ad-after",false);body.parentNode.insertBefore(after,body.nextSibling);push();
+}
+var side=document.querySelector("aside.home-sidebar-col,aside");
+if(side){var sb=make("7322668855","tep-ad tep-ad-sidebar",false);side.insertBefore(sb,side.firstChild);push();}
+document.querySelectorAll(".grid-layout").forEach(function(g){
+var cards=Array.prototype.slice.call(g.querySelectorAll(":scope > .grid-card"));
+if(cards.length<5)return;
+[4,9].forEach(function(n){if(cards[n-1]&&cards[n]){var c=make("4086706661","grid-card tep-ad-card",true);g.insertBefore(c,cards[n]);push();}});
+});
+setInterval(function(){document.querySelectorAll('.tep-ad ins[data-ad-status="unfilled"],.tep-ad-card ins[data-ad-status="unfilled"]').forEach(function(i){if(i.parentNode)i.parentNode.style.display="none";});},3000);
+});
+})();
