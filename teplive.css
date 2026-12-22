@@ -85,3 +85,5 @@ body .home-hero-layout .hero-list-item:nth-child(n+4){display:none!important}
 body .post-card,body .grid-card,body .news-card{border:none!important;border-radius:0!important;box-shadow:none!important}
 body .post-card:hover,body .grid-card:hover,body .news-card:hover{border:none!important;border-radius:0!important;box-shadow:none!important}
 body .grid-card .card-img-wrap,body .post-card .card-img-wrap,body .news-card .card-img-wrap,body .grid-card img,body .post-card img,body .news-card img{border:none!important;border-radius:0!important;box-shadow:none!important}
+body .grid-card .card-content,body .post-card .card-content,body .news-card .card-content{padding:12px 2px 14px!important}
+@media(max-width:640px){body .grid-card .card-content,body .post-card .card-content,body .news-card .card-content{padding:10px 2px 12px!important}}
