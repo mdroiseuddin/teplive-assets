@@ -234,3 +234,13 @@ html body .tp-f-logo{font-size:34px!important;font-weight:800!important;letter-s
 html body .tp-f-bottom{grid-column:1/-1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 html body .tp-f-bottom-inner{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 @media(max-width:560px){html body .tp-f-logo{font-size:30px!important}}
+
+/* 2026-12-22 body sections only: 4 per row, minimal gap */
+html body .post-grid-container .grid-layout{display:grid!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;column-gap:10px!important;row-gap:18px!important;justify-content:stretch!important}
+@media(min-width:1024px){html body .post-grid-container .grid-layout{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:640px) and (max-width:1023px){html body .post-grid-container .grid-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:481px) and (max-width:639px){html body .post-grid-container .grid-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:8px!important;row-gap:14px!important}}
+@media(max-width:480px){html body .post-grid-container .grid-layout{grid-template-columns:minmax(0,1fr)!important;row-gap:14px!important}}
+html body .post-grid-container .grid-card{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;justify-self:stretch!important;align-self:start!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+html body .post-grid-container .grid-card .card-img-wrap{width:100%!important;max-width:none!important;aspect-ratio:16/9!important;height:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body .post-grid-container .grid-card .card-img-wrap img,html body .post-grid-container .grid-card img{width:100%!important;max-width:none!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;display:block!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
