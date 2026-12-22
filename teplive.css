@@ -277,3 +277,17 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;min-height:0!i
 #advanced-related-posts{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px}
 .tep-rel-card a{display:block;text-decoration:none;color:inherit}.tep-rel-card .grid-card-img{display:block;overflow:hidden}.tep-rel-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.tep-rel-card .grid-card-body{display:block;padding:10px}.tep-rel-card .grid-card-title{font-weight:700;line-height:1.35;display:block}
 @media(max-width:767px){#advanced-related-posts{grid-template-columns:repeat(2,1fr)}#advanced-related-posts>.tep-rel-card:nth-child(n+5){display:none!important}}
+/* 2026-12-22 related full width + ad shimmer/native fallback only */
+.related-posts-bottom,.related-posts-section{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box!important}
+#advanced-related-posts{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+.related-posts-bottom .grid-layout,.related-posts-bottom .post-grid-container{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+.tep-ad,.tep-ad-card,.tep-infeed-v2,.tep-infeed-side,.responsive-ad-wrapper,.in-article-ad{position:relative}
+.tep-ad-card,.tep-infeed-v2{min-height:260px}
+.tep-ad.tep-shimmer-on::before,.tep-ad-card.tep-shimmer-on::before,.tep-infeed-v2.tep-shimmer-on::before,.tep-infeed-side.tep-shimmer-on::before,.responsive-ad-wrapper.tep-shimmer-on::before{content:"";position:absolute;inset:8px;z-index:0;pointer-events:none;border-radius:10px;background:linear-gradient(100deg,#eef0f2 40%,#f8f9fa 50%,#eef0f2 60%);background-size:200% 100%;animation:tepShimmer 1.2s infinite linear}
+@keyframes tepShimmer{to{background-position:-200% 0}}
+.tep-ad ins,.tep-ad-card ins,.tep-infeed-v2 ins,.responsive-ad-wrapper ins,.tep-native-fallback{position:relative;z-index:1}
+.tep-ad.tep-ad-done::before,.tep-ad-card.tep-ad-done::before,.tep-infeed-v2.tep-ad-done::before,.tep-infeed-side.tep-ad-done::before,.responsive-ad-wrapper.tep-ad-done::before{display:none!important}
+.tep-ad:has(ins[data-ad-status="filled"])::before,.tep-ad-card:has(ins[data-ad-status="filled"])::before,.tep-infeed-v2:has(ins[data-ad-status="filled"])::before,.responsive-ad-wrapper:has(ins[data-ad-status="filled"])::before{display:none!important}
+.tep-ad.tep-native-on,.tep-ad-card.tep-native-on,.tep-infeed-v2.tep-native-on,.tep-infeed-side.tep-native-on,.responsive-ad-wrapper.tep-native-on{display:block!important;height:auto!important;min-height:250px!important;overflow:visible!important}
+.tep-native-fallback{display:block;width:100%;max-width:728px;margin:0 auto;text-align:center;overflow:hidden}
+.tep-native-fallback iframe{max-width:100%!important}
