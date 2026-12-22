@@ -1029,3 +1029,4 @@ setTimeout(function(){if(Date.now()<dismissed)return;popup.classList.remove("tp-
 });})();
 (function(){var p=document.querySelector(".community-popup-overlay");if(p)p.style.setProperty("display","none","important");})();
 
+(function(){function w(){document.querySelectorAll("#article-content table").forEach(function(t){if(t.parentElement.classList.contains("tp-table-wrap"))return;var d=document.createElement("div");d.className="tp-table-wrap";d.tabIndex=0;t.parentNode.insertBefore(d,t);d.appendChild(t);});}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",w):w();})();
