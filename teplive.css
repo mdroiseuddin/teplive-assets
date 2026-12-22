@@ -78,3 +78,10 @@ body .home-hero-layout .hero-list-item>a{position:relative!important}
 body .home-hero-layout .hero-list-item img{position:absolute!important;left:0!important;top:0!important;width:44%!important;height:100%!important;min-height:100%!important;max-width:44%!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:12px}
 body .home-hero-layout .hero-list-thumb{background:none!important;animation:none!important}
 @media(max-width:900px){body .home-hero-layout .hero-list-item img{width:38%!important;max-width:38%!important}}
+body .home-hero-layout .hero-list-item img{width:100%!important;max-width:100%!important}
+/* correction: hero list exactly 3 posts; cards square no border */
+body .home-hero-layout .hero-list-item:nth-child(3){display:flex!important}
+body .home-hero-layout .hero-list-item:nth-child(n+4){display:none!important}
+body .post-card,body .grid-card,body .news-card{border:none!important;border-radius:0!important;box-shadow:none!important}
+body .post-card:hover,body .grid-card:hover,body .news-card:hover{border:none!important;border-radius:0!important;box-shadow:none!important}
+body .grid-card .card-img-wrap,body .post-card .card-img-wrap,body .news-card .card-img-wrap,body .grid-card img,body .post-card img,body .news-card img{border:none!important;border-radius:0!important;box-shadow:none!important}
