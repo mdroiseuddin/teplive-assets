@@ -349,3 +349,5 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 .skeleton-card,.skel-card{width:100%!important;max-width:100%!important;overflow:hidden!important}
 .skeleton-card img,.skel-img{width:100%!important;aspect-ratio:16/9!important;height:auto!important;display:block!important}
 @media(max-width:768px){.comments-container,#comments,.comments{padding:10px 8px!important}.tep-community-box{padding:18px 12px!important;border-radius:14px!important}.tep-readmore-box{padding:10px 12px!important}.hero-list .list-item{padding-top:10px!important;padding-bottom:10px!important}}
+.hero-list-item{display:flex!important;border-bottom:1px solid #e5e7eb!important;padding-top:12px!important;padding-bottom:12px!important}
+.hero-list-item:first-child{padding-top:0!important}.hero-list-item:nth-child(5){border-bottom:0!important}.hero-list-item:nth-child(n+6){display:none!important}
