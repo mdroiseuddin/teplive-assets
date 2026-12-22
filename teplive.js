@@ -1030,3 +1030,10 @@ setTimeout(function(){if(Date.now()<dismissed)return;popup.classList.remove("tp-
 (function(){var p=document.querySelector(".community-popup-overlay");if(p)p.style.setProperty("display","none","important");})();
 
 (function(){function w(){document.querySelectorAll("#article-content table").forEach(function(t){if(t.parentElement.classList.contains("tp-table-wrap"))return;var d=document.createElement("div");d.className="tp-table-wrap";d.tabIndex=0;t.parentNode.insertBefore(d,t);d.appendChild(t);});}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",w):w();})();
+/* V6: single V5 popup (disable legacy 5.5s controller), main labels only, image/a11y */
+(function(){"use strict";try{sessionStorage.setItem("teplive_community_popup","true");}catch(e){}
+function v6(){try{document.querySelectorAll("img").forEach(function(im,i){if(!im.getAttribute("width"))im.setAttribute("width","800");if(!im.getAttribute("height"))im.setAttribute("height","450");if(i>0){im.loading="lazy";im.decoding="async";}else{im.setAttribute("fetchpriority","high");}var a=im.closest("a");if(a&&a.querySelector("h2,h3")&&im.alt&&a.textContent.indexOf(im.alt)>-1)im.alt="";});}catch(e){}
+try{document.querySelectorAll("button:not([aria-label])").forEach(function(b){if(!b.textContent.trim())b.setAttribute("aria-label","Button");});}catch(e){}
+try{var keep=["চাকরির খবর","সরকারি চাকরি","শিক্ষা","ভর্তি","HSC","SSC","প্রযুক্তি","চাকরি","জাতীয়","বাংলাদেশ","খেলাধুলা","বিনোদন"];document.querySelectorAll("aside a[href*='/search/label/'],.sidebar a[href*='/search/label/'],.label-widget a[href*='/search/label/'],.widget.Label a[href*='/search/label/']").forEach(function(a){var t=a.textContent.trim();if(!keep.some(function(k){return t.indexOf(k)>-1;})){var li=a.closest("li")||a;li.style.display="none";}});}catch(e){}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",v6);else v6();})();
