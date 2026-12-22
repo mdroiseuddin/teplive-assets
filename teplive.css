@@ -174,3 +174,13 @@ html body footer,html body .tp-footer{border-radius:0!important}
 
 @media(min-width:993px){html body article{grid-template-columns:minmax(0,1fr) 370px!important}html body article>*{min-width:0!important}html body main{grid-template-columns:minmax(0,1fr) 370px!important}}
 
+/* correction 2026-12-22: restore 2/3-1/3, no table scrollbar, hide ad label only */
+html body main.main-wrapper,html body .single-main-col,html body .post-body-content,html body #article-content{display:block!important;grid-template-columns:none!important}
+html body .single-post-flex{display:flex!important;flex-direction:column!important;gap:2rem!important;width:100%!important}
+html body .single-post-flex>.single-main-col,html body .single-post-flex>aside.home-sidebar-col{width:100%!important;max-width:100%!important;flex:0 1 auto!important;min-width:0!important}
+@media(min-width:1024px){html body .single-post-flex{flex-direction:row!important;gap:3rem!important}html body .single-post-flex>.single-main-col{flex:0 1 66.666%!important;width:66.666%!important;max-width:66.666%!important}html body .single-post-flex>aside.home-sidebar-col{flex:0 1 33.333%!important;width:33.333%!important;max-width:33.333%!important}}
+html body .post-body-content div:has(>table),html body #article-content div:has(>table),html body .table-wrapper,html body .table-responsive{overflow:visible!important;overflow-x:hidden!important;max-width:100%!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+html body .post-body-content div:has(>table)::-webkit-scrollbar,html body #article-content div:has(>table)::-webkit-scrollbar,html body .table-wrapper::-webkit-scrollbar,html body .table-responsive::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body .post-body-content table,html body #article-content table{display:table!important;width:100%!important;max-width:100%!important;table-layout:fixed!important;border-radius:0!important;box-shadow:none!important}
+html body .post-body-content table th,html body .post-body-content table td,html body #article-content table th,html body #article-content table td{white-space:normal!important;word-wrap:break-word!important;overflow-wrap:anywhere!important;padding:8px 10px!important;border-radius:0!important;box-shadow:none!important}
+html body #tep-adsterra-inarticle>div:first-child,html body .ad-label,html body .ads-label,html body .advertisement-label,html body .tp-ad-label{display:none!important}
