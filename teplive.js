@@ -1130,3 +1130,5 @@ if(document.readyState!=="loading")feed();else document.addEventListener("DOMCon
 
 setInterval(function(){document.querySelectorAll('#advanced-related-posts .tep-infeed-v2').forEach(function(e){e.remove();});},800);
 
+/* Collapse unfilled in-feed/sidebar ads, no gaps, no reinsert */
+(function(){function c(){document.querySelectorAll('.tep-infeed-v2,.tep-infeed-side').forEach(function(w){if(w.dataset.tepDone)return;var i=w.querySelector('ins.adsbygoogle');if(!i||i.getAttribute('data-ad-status')==='unfilled'||!w.querySelector('iframe')){var m=document.createElement('span');m.className=w.className;m.style.display='none';m.dataset.tepDone='1';w.replaceWith(m);}});}[6000,9000].forEach(function(t){setTimeout(c,t);});})();
