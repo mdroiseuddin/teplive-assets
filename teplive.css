@@ -65,3 +65,8 @@ nav a,.label-widget a,.sidebar a{min-height:44px}
 @media(max-width:900px){.home-hero-layout .hero-list{height:auto!important}}
 
 
+.home-hero-layout .hero-list-item{display:flex!important;align-items:stretch!important}
+.home-hero-layout .hero-list-item>a{display:flex!important;align-items:stretch!important;gap:14px!important;width:100%!important;height:100%!important;min-height:0!important}
+.home-hero-layout .hero-list-thumb{flex:0 0 44%!important;height:auto!important;min-height:150px!important;overflow:hidden}
+.home-hero-layout .hero-list-item h3{align-self:center!important;margin:0!important}
+@media(max-width:900px){.home-hero-layout .hero-list-thumb{flex-basis:38%!important;min-height:92px!important}}
