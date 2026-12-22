@@ -21,3 +21,18 @@ footer a,.footer a{min-height:40px;display:inline-flex;align-items:center}
 .adsbygoogle{min-height:90px;display:block}ins.adsbygoogle[data-ad-status=unfilled]{background:#f8fafc;border-radius:12px}
 @media(max-width:640px){.adsbygoogle{min-height:100px}}
 button,.btn{touch-action:manipulation}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+/* V6 cleanup: minimal tables, ad containment, CLS/a11y */
+html,body{overflow-x:clip!important;max-width:100%}
+img,iframe,video,ins.adsbygoogle{max-width:100%!important}
+.tp-table-wrap,.post-body table,.entry-content table{box-shadow:none!important;border-radius:0!important}
+.tp-table-wrap{border:1px solid #e5e7eb!important;background:#fff}
+.tp-table-wrap table{border-collapse:collapse!important;border-radius:0!important;box-shadow:none!important}
+.tp-table-wrap th,.tp-table-wrap td{border-radius:0!important;box-shadow:none!important;border:1px solid #e5e7eb!important}
+.tp-table-wrap th{background:#f8fafc!important;color:#111827!important}
+.tp-table-wrap tbody tr:nth-child(even){background:#fff!important}
+.sidebar .widget,.sidebar-ad,.ad-container,.adsbygoogle,aside .widget{max-width:100%!important;overflow:hidden!important;clear:both!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+.sidebar ins.adsbygoogle,aside ins.adsbygoogle{min-height:250px!important;display:block!important;width:100%!important}
+.google-auto-placed{max-width:100%!important;overflow:hidden!important;clear:both!important;margin-left:auto!important;margin-right:auto!important}
+.post-card img,.grid-card img,.news-card img{aspect-ratio:16/9}
+nav a,.label-widget a,.sidebar a{min-height:44px}
+@media(max-width:640px){.tp-table-wrap{border-radius:0!important}.tp-table-wrap table{min-width:480px}}
