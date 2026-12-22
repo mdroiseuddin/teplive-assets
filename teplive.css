@@ -354,3 +354,11 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 html body .home-hero-layout .hero-list-item:nth-child(4),html body .home-hero-layout .hero-list-item:nth-child(5){display:flex!important}
 html body .home-hero-layout .hero-list-item{border-bottom:1px solid #e5e7eb!important}
 html body .home-hero-layout .hero-list-item:nth-child(5){border-bottom:0!important}
+/*FIX6b*/
+html body .home-hero-layout .hero-list-item,html body .sidebar-list>li{border-bottom:1px solid #d7dde6!important}
+.comments-container>*,#comments>*,.comments>*{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+.tep-readmore-box article{display:flex!important;gap:12px!important;align-items:flex-start!important}
+.tep-readmore-box article img{flex:0 0 100px!important;width:100px!important;height:75px!important;object-fit:cover!important;border-radius:8px!important}
+[class*='skeleton'],[class*='skel']{max-width:100%!important;overflow:hidden!important}
+header [class*='skeleton'],header [class*='skel']{width:100%!important;height:90px!important}
+@media(max-width:768px){header [class*='skeleton'],header [class*='skel']{height:60px!important}.tep-readmore-box article img{flex-basis:92px!important;width:92px!important;height:69px!important}}
