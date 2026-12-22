@@ -1013,3 +1013,19 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initTeplive);
     else initTeplive();
 })();
+/* Teplive V5 UX: tables, popup 20s/first-click close, lazy images. No design/URL/AdSense change. */
+(function(){"use strict";function ready(f){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();}
+ready(function(){
+try{document.querySelectorAll(".post-body table,.entry-content table,article table").forEach(function(t){if(t.parentElement&&t.parentElement.classList.contains("tp-table-wrap"))return;var w=document.createElement("div");w.className="tp-table-wrap";w.setAttribute("role","region");w.setAttribute("aria-label","Scrollable table");w.tabIndex=0;t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}
+try{document.querySelectorAll("img:not([loading])").forEach(function(im,i){if(i>1){im.loading="lazy";im.decoding="async";}});}catch(e){}
+var popup=document.querySelector(".community-popup-overlay")||document.getElementById("joinCommunityPopup");if(!popup)return;
+var KEY="tp_popup_dismissed_until",dismissed=0;try{dismissed=+localStorage.getItem(KEY)||0;}catch(e){}
+function close(ev){if(ev){ev.preventDefault();ev.stopPropagation();}popup.classList.remove("show","tp-v5-show");popup.classList.add("tp-v5-closed");popup.style.setProperty("display","none","important");document.body.style.overflow="";try{localStorage.setItem(KEY,String(Date.now()+7*864e5));sessionStorage.setItem("communityPopupClosed","true");}catch(e){}}
+var btn=popup.querySelector(".popup-close-btn,button,[id*=close i]");if(btn){btn.setAttribute("aria-label","Close");btn.style.setProperty("pointer-events","auto","important");btn.style.setProperty("z-index","2147483001","important");["pointerdown","touchstart","click"].forEach(function(t){btn.addEventListener(t,close,true);});}
+popup.addEventListener("pointerdown",function(ev){if(ev.target===popup)close(ev);},true);
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&popup.classList.contains("tp-v5-show"))close(ev);},true);
+if(Date.now()<dismissed){popup.classList.add("tp-v5-closed");return;}
+setTimeout(function(){if(Date.now()<dismissed)return;popup.classList.remove("tp-v5-closed");popup.style.removeProperty("display");popup.classList.add("show","tp-v5-show");if(btn)btn.focus({preventScroll:true});},20000);
+});})();
+(function(){var p=document.querySelector(".community-popup-overlay");if(p)p.style.setProperty("display","none","important");})();
+
