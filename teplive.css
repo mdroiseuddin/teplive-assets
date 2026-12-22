@@ -188,3 +188,7 @@ html body .tp-table-wrap{overflow:visible!important;overflow-x:hidden!important;
 
 html body article.single-post-wrapper,html body #single-post-view{display:block!important;width:100%!important;max-width:100%!important;grid-template-columns:none!important}
 
+html body article.single-post-wrapper{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important}
+html body .single-post-flex{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2rem!important}
+html body .single-post-flex>.single-main-col,html body .single-post-flex>aside.home-sidebar-col{width:auto!important;max-width:none!important;min-width:0!important}
+@media(min-width:1024px){html body .single-post-flex{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:3rem!important}}
