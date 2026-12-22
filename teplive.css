@@ -244,3 +244,24 @@ html body .post-grid-container .grid-layout{display:grid!important;width:100%!im
 html body .post-grid-container .grid-card{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;justify-self:stretch!important;align-self:start!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
 html body .post-grid-container .grid-card .card-img-wrap{width:100%!important;max-width:none!important;aspect-ratio:16/9!important;height:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 html body .post-grid-container .grid-card .card-img-wrap img,html body .post-grid-container .grid-card img{width:100%!important;max-width:none!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;display:block!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* tep ads 2026-12-22 fixed custom spaces only */
+.tep-ad{box-sizing:border-box;margin:16px auto;text-align:center;overflow:hidden;background:#fff;clear:both}
+.tep-ad-tag{display:block;font:600 11px/16px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a94a6}
+.tep-ad ins.adsbygoogle{display:block;margin:0 auto}
+.tep-ad-before,.tep-ad-after{width:100%;max-width:728px;height:106px}
+.tep-ad-before ins,.tep-ad-after ins{width:728px;height:90px;max-width:100%}
+.tep-ad-sidebar{width:300px;max-width:100%;height:266px;position:sticky;top:84px}
+.tep-ad-sidebar ins{width:300px;height:250px;max-width:100%}
+.tep-ad-card{box-sizing:border-box;min-height:260px;height:100%;overflow:hidden;background:#fff;border:1px solid #e5e9f0;border-radius:8px;padding:10px}
+.tep-ad-card ins{width:100%;min-height:230px}
+.tep-ad:has(ins[data-ad-status="unfilled"]),.tep-ad-card:has(ins[data-ad-status="unfilled"]),.responsive-ad-wrapper:has(ins[data-ad-status="unfilled"]){display:none!important}
+.responsive-ad-wrapper{min-height:0!important}
+#tep-adsterra-inarticle{max-width:100%;overflow:hidden;text-align:center}
+@media(max-width:760px){.tep-ad-before,.tep-ad-after{max-width:320px;height:116px}.tep-ad-before ins,.tep-ad-after ins{width:320px;height:100px}.tep-ad-sidebar{position:static}}
+
+.tep-ad{margin-top:16px;margin-bottom:16px;margin-left:auto;margin-right:auto}
+.tep-ad-tag{font-size:11px;line-height:16px;font-weight:600;font-family:Arial}
+.tep-ad ins.adsbygoogle{margin-left:auto;margin-right:auto}
+
+
+
