@@ -362,3 +362,6 @@ html body .home-hero-layout .hero-list-item,html body .sidebar-list>li{border-bo
 [class*='skeleton'],[class*='skel']{max-width:100%!important;overflow:hidden!important}
 header [class*='skeleton'],header [class*='skel']{width:100%!important;height:90px!important}
 @media(max-width:768px){header [class*='skeleton'],header [class*='skel']{height:60px!important}.tep-readmore-box article img{flex-basis:92px!important;width:92px!important;height:69px!important}}
+.home-hero-layout article{border-bottom:1px solid #d7dde6!important;padding-bottom:12px!important;margin-bottom:12px!important}
+.header-post-skeleton{flex:0 0 272px!important;width:272px!important}
+@media(max-width:768px){.header-post-skeleton{flex-basis:100%!important;width:100%!important}}
