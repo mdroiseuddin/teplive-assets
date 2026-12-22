@@ -74,3 +74,7 @@ nav a,.label-widget a,.sidebar a{min-height:44px}
 .home-hero-layout .hero-list-thumb img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important}
 .home-hero-layout img.hero-list-thumb{height:100%!important;min-height:150px!important;align-self:stretch!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:12px}
 @media(max-width:900px){.home-hero-layout img.hero-list-thumb{min-height:92px!important}}
+body .home-hero-layout .hero-list-item>a{position:relative!important}
+body .home-hero-layout .hero-list-item img{position:absolute!important;left:0!important;top:0!important;width:44%!important;height:100%!important;min-height:100%!important;max-width:44%!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:12px}
+body .home-hero-layout .hero-list-thumb{background:none!important;animation:none!important}
+@media(max-width:900px){body .home-hero-layout .hero-list-item img{width:38%!important;max-width:38%!important}}
