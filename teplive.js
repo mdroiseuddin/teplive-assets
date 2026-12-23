@@ -1178,7 +1178,7 @@ function adsense(){return'<div class="tep-ad-cell"><ins class="adsbygoogle" styl
 function push(){document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(function(el){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});}
 function run(){
 var f=document.querySelector("footer,.footer");
-if(f){var prev=f.previousElementSibling;while(prev&&!prev.classList.contains("tep-ad-row")){var t=prev;prev=prev.previousElementSibling;if(t.querySelector&&t.querySelector("ins.adsbygoogle,.adsterra-fallback,iframe"))t.remove();}}
+/*extra footer ad removal handled safely in fix7b*/
 if(location.pathname!=="/"&&!document.querySelector(".tep-ad-row-comment")){var c=document.querySelector("#comments,.comments,.comment-section,[id*=comment]");if(c){var d=document.createElement("div");d.className="tep-ad-row tep-ad-row3 tep-ad-row-comment";d.innerHTML=adsterra()+adsense()+adsterra();c.parentNode.insertBefore(d,c.nextSibling);}}
 document.querySelectorAll("a[href*='facebook'],a[href*='telegram'],a[href*='t.me'],a[href*='whatsapp'],a[href*='wa.me']").forEach(function(a){var h=a.href||"";var bg=h.indexOf("facebook")>-1?"#1877f2":(h.indexOf("whatsapp")>-1||h.indexOf("wa.me")>-1)?"#1faa55":"#229ed9";if(a.closest("footer,.footer"))return;a.style.setProperty("background",bg,"important");a.style.setProperty("color","#fff","important");a.style.setProperty("opacity","1","important");a.style.setProperty("visibility","visible","important");});
 if(location.pathname!=="/"&&!document.querySelector(".tep-post-skel")){var art=document.querySelector("article,.post-body,.entry-content");if(art){var s=document.createElement("div");s.className="tep-post-skel";s.setAttribute("aria-hidden","true");s.innerHTML='<div class="tep-sk tep-sk-ptitle"></div><div class="tep-sk tep-sk-pmeta"></div><div class="tep-sk tep-sk-pimg"></div><div class="tep-sk tep-sk-line"></div><div class="tep-sk tep-sk-line"></div><div class="tep-sk tep-sk-line short"></div>';art.parentNode.insertBefore(s,art);setTimeout(function(){s.remove();},900);}}
@@ -1187,7 +1187,7 @@ push();setTimeout(push,1500);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();setTimeout(run,1600);
 })();
 /*TEP FIX7b remove extra ad above footer row*/
-(function(){function rm(){var row=document.querySelector('.tep-ad-row-footer');if(row){var p=row.previousElementSibling;if(p&&p.querySelector&&p.querySelector('ins.adsbygoogle,iframe,.adsterra-fallback'))p.remove();}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rm);else rm();setTimeout(rm,1700);})();
+(function(){function rm(){var row=document.querySelector('.tep-ad-row-footer');if(row){var p=row.previousElementSibling;if(p&&/ad/.test(p.className)&&!p.querySelector('section,h2'))p.remove();}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rm);else rm();setTimeout(rm,1700);})();
 /*TEP FIX8 regression: skeleton once, stable sections, original comment ad, real sticky*/
 (function(){"use strict";if(window.__tepFix8)return;window.__tepFix8=1;
 var skelSeen=0;
