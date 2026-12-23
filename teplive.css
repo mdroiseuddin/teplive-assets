@@ -6,11 +6,6 @@ html,body{overflow-x:clip}img{max-width:100%;height:auto}
 .tp-table-wrap td{padding:11px 14px;border:0;border-top:1px solid #eef2f7;vertical-align:top}
 .tp-table-wrap tbody tr:nth-child(even){background:#f8fafc}.tp-table-wrap tbody tr:hover{background:#eef6ff}
 @media(max-width:640px){.tp-table-wrap{border-radius:12px}.tp-table-wrap table{min-width:520px;font-size:14px}.tp-table-wrap th,.tp-table-wrap td{padding:10px 12px}}
-.community-popup-overlay{display:none!important;z-index:2147483000!important;pointer-events:auto!important}
-.community-popup-overlay.tp-v5-show{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-.community-popup-overlay.tp-v5-closed{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-.community-popup-content{max-width:min(440px,94vw)!important;width:100%!important;max-height:92dvh;overflow:auto;border-radius:20px!important;position:relative}
-.popup-close-btn{position:absolute!important;top:10px!important;right:10px!important;z-index:2147483001!important;pointer-events:auto!important;width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .post-card,.grid-card,.news-card{border-radius:16px;overflow:hidden}
 .post-card img,.grid-card img,.news-card img{aspect-ratio:16/9;object-fit:cover;background:linear-gradient(100deg,#eef2f7 40%,#f8fafc 50%,#eef2f7 60%);background-size:200% 100%;animation:tp-shimmer 1.4s infinite}
 @keyframes tp-shimmer{to{background-position:-200% 0}}
