@@ -5,11 +5,11 @@
    SEO & AdSense Policy-Safe | Native Blogger WebP (-rw) | Nothing Stripped
 ========================================================================== */
 
-/* >>> EDITABLE HERO AD SLOT: image URL ফাঁকা ("") রাখলে প্লেসহোল্ডার দেখাবে <<< */
-window.TEP_HERO_AD = {
-    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPhfp_-ZOGHo3y1pLmeeVUqYuhxlvTimsFilXouhcSuv5aFDENudVYK-Ahh5eb12jxXt-e5mPO_VOiEQm_FSwavL4i3QK19oigEVos3XPG-22qZBsNPPnwGLtc_CeadxRHQTyPS2aAT1NfFAqu-awvdNkAM8hmgUnDGc5og9WKukS8FFzXBsIJJyQPlA/s16000-rw/image.png",
-    link: "https://buykori.com/",
-    alt: "Buykori Site"
+/* >>> HERO AD SLOT: এখন Blogger Theme XML থেকে কন্ট্রোল হয় <<< */
+window.TEP_HERO_AD = window.TEP_HERO_AD || {
+    image: "",
+    link: "#",
+    alt: "বিজ্ঞাপন"
 };
 
 (function () {
@@ -1927,9 +1927,19 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
 
         if (cached) applyHero(cached.posts, cached.editors);
 
+        function usePreFeed(pre, url) {
+            if (pre && typeof pre.then === "function") {
+                return pre.then(function (j) {
+                    if (j && j.feed && j.feed.entry) return j.feed.entry.map(parseHeroPost);
+                    return fetchHeroFeed(url);
+                }).catch(function () { return fetchHeroFeed(url); });
+            }
+            return fetchHeroFeed(url);
+        }
+
         Promise.all([
-            fetchHeroFeed("/feeds/posts/default?alt=json&max-results=15"),
-            fetchHeroFeed("/feeds/posts/default/-/" + encodeURIComponent("এডিটর্স চয়েস") + "?alt=json&max-results=7").catch(function () { return []; })
+            usePreFeed(window.__tepPreHero, "/feeds/posts/default?alt=json&max-results=15"),
+            usePreFeed(window.__tepPreEditors, "/feeds/posts/default/-/" + encodeURIComponent("এডিটর্স চয়েস") + "?alt=json&max-results=7").catch(function () { return []; })
         ]).then(function (res) {
             const posts = res[0] || [];
             const editors = res[1] || [];
@@ -2219,9 +2229,14 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
         const grid = section ? section.querySelector(".grid-layout") : null;
         if (!grid || grid.querySelector(".grid-card")) return;
 
-        grid.innerHTML = buildCardSkeleton(6);
-        fetch("/feeds/posts/summary/-/Job?alt=json&max-results=6", { credentials: "same-origin" })
-            .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        if (!grid.querySelector(".sk-card-shell")) grid.innerHTML = buildCardSkeleton(6);
+        const jobsReq = (window.__tepPreJobs && typeof window.__tepPreJobs.then === "function")
+            ? window.__tepPreJobs.then(function (j) {
+                if (j && j.feed) return j;
+                return fetch("/feeds/posts/summary/-/Job?alt=json&max-results=6", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+            })
+            : fetch("/feeds/posts/summary/-/Job?alt=json&max-results=6", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+        jobsReq
             .then(function (data) {
                 const entries = (data.feed && data.feed.entry) || [];
                 if (!entries.length) {
@@ -2710,9 +2725,20 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
 
         // Lazy Feeds (Viewport Triggered)
         loadJobsSection();
-        onVisible(eduBox, function () {
-            loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
-        }, "300px 0px");
+        if (eduBox) {
+            if (window.__tepPreEdu && typeof window.__tepPreEdu.then === "function") {
+                window.__tepPreEdu.then(function (data) {
+                    if (data && data.feed && data.feed.entry) window.processEduPosts(data);
+                    else loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
+                }).catch(function () {
+                    loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
+                });
+            } else {
+                onVisible(eduBox, function () {
+                    loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
+                }, "900px 0px");
+            }
+        }
         onVisible(document.getElementById("recent-posts-list-search"), function () {
             loadScript("/feeds/posts/summary?alt=json-in-script&max-results=5&callback=processRecentPostsSearch");
         });
