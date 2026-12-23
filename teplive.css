@@ -512,3 +512,8 @@ main section,main .section,.section{opacity:1!important;visibility:visible!impor
 .sidebar li:has(>a[href*="/search/label/"]),aside li:has(>a[href*="/search/label/"]){min-height:0!important;padding:1px 0!important;margin:0!important;line-height:1.3!important;border:0!important}
 main article a[href*="/search/label/"]{min-height:0!important;height:auto!important;padding-top:2px!important;padding-bottom:2px!important;margin-top:0!important;margin-bottom:0!important;line-height:1.3!important}
 main article li:has(>a[href*="/search/label/"]){min-height:0!important;padding:1px 0!important;margin:0!important;line-height:1.3!important}
+/*TEP FIX10*/
+.tep-float-cat{display:none!important}
+html.tep-locked,body.tep-locked{overflow:auto!important}
+@media(min-width:861px){.tep-post-skel,.header-post-skeleton{display:none!important}}
+.sidebar a[href*="/search/label/"],aside a[href*="/search/label/"],main article a[href*="/search/label/"]{font-size:16px!important;line-height:1.45!important;padding-top:3px!important;padding-bottom:3px!important}
