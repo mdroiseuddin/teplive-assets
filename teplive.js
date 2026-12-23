@@ -1116,11 +1116,11 @@ if(location.pathname!=="/"&&location.pathname!=="")return;
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function strip(h){var d=document.createElement("div");d.innerHTML=h||"";return(d.textContent||"").replace(/\s+/g," ").trim();}
 function img(e,w){var u=(e["media$thumbnail"]&&e["media$thumbnail"].url)||"";if(!u){var m=((e.content&&e.content.$t)||"").match(/<img[^>]+src=["']([^"']+)/i);u=m?m[1]:"";}if(!u)return"";u=u.replace(/\/s\d+(-[a-z]+)?\//,"/w"+w+"/").replace(/=s\d+(-[a-z]+)?$/,"=w"+w);return u;}
-function post(e){var l="#";(e.link||[]).forEach(function(x){if(x.rel==="alternate")l=x.href;});return{t:(e.title&&e.title.$t)||"",u:l,x:strip((e.summary&&e.summary.$t)||(e.content&&e.content.$t)||"").slice(0,220),e:e};}
+function post(e){var l="#";(e.link||[]).forEach(function(x){if(x.rel==="alternate")l=x.href;});return{t:(e.title&&e.title.$t)||"",u:l,x:strip((e.summary&&e.summary.$t)||(e.content&&e.content.$t)||"").slice(0,460),e:e};}
 function feed(url){return fetch(url,{credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return((j.feed&&j.feed.entry)||[]).map(post);});}
 function pic(p,w,h,lazy){var s=img(p.e,w);if(!s)return"";return'<img src="'+esc(s)+'" alt="'+esc(p.t)+'" width="'+w+'" height="'+h+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' decoding="async">';}
 function build(posts,editors){if(posts.length<10||document.querySelector(".tep-hero2"))return;var old=document.querySelector(".home-hero-layout");if(!old)return;
-var lead=posts[0],mid=posts.slice(1,6),below=posts.slice(6,12),car=posts.slice(0,5),latest=posts.slice(0,5);if(!editors||editors.length<3)editors=posts.slice(5,10);
+var lead=posts[0],mid=posts.slice(1,6),below=posts.slice(6,15),car=posts.slice(0,5),latest=posts.slice(0,5);if(!editors||editors.length<3)editors=posts.slice(5,10);
 var ad=TEP_HERO_AD.image?'<a class="tep-adslot" href="'+esc(TEP_HERO_AD.link)+'" target="_blank" rel="sponsored noopener"><img src="'+esc(TEP_HERO_AD.image)+'" alt="'+esc(TEP_HERO_AD.alt)+'" width="600" height="500" loading="lazy" decoding="async"></a>':'<a class="tep-adslot" href="'+esc(TEP_HERO_AD.link)+'" aria-label="'+esc(TEP_HERO_AD.alt)+'"><span class="tep-ad-ph"><b>বিজ্ঞাপন</b><span>300 × 250 — এখানে আপনার বিজ্ঞাপন দিন</span></span></a>';
 var h='<section class="tep-hero2" aria-label="প্রধান খবর"><div class="tep-hero2-grid"><div class="tep-hero2-main"><div class="tep-hero2-top">';
 h+='<article class="tep-lead"><a href="'+esc(lead.u)+'">'+pic(lead,900,563,false)+'<h2>'+esc(lead.t)+'</h2></a><p>'+esc(lead.x)+'</p></article>';
@@ -1131,7 +1131,7 @@ h+='<div class="tep-car" aria-label="সাম্প্রতিক খবর"><
 function list(a){return'<ul class="tep-tab-list">'+a.map(function(p){return'<li><a href="'+esc(p.u)+'">'+esc(p.t)+'</a></li>';}).join("")+'</ul>';}
 h+='<div class="tep-tabs"><div class="tep-tab-head"><button class="tep-tab-btn on" data-p="0">সর্বশেষ</button><button class="tep-tab-btn" data-p="1">এডিটর্স চয়েস</button></div><div class="tep-tab-pane on">'+list(latest)+'</div><div class="tep-tab-pane">'+list(editors.slice(0,5))+'</div></div>';
 h+='</aside></div></section>';
-var wrap=document.createElement("div");wrap.innerHTML=h;var sec=wrap.firstChild;old.parentNode.insertBefore(sec,old);old.classList.add("tep-hero2-old");old.style.setProperty("display","none","important");
+var wrap=document.createElement("div");wrap.innerHTML=h;var sec=wrap.firstChild;old.parentNode.insertBefore(sec,old);old.classList.add("tep-hero2-old");old.style.setProperty("display","none","important");document.documentElement.classList.add("tep-hero-ready");
 var track=sec.querySelector(".tep-car-track"),dots=sec.querySelectorAll(".tep-car-dot"),idx=0,timer=null;
 function go(i){idx=(i+car.length)%car.length;track.style.transform="translateX(-"+(idx*100)+"%)";dots.forEach(function(d,j){d.classList.toggle("on",j===idx);});}
 function auto(){clearInterval(timer);timer=setInterval(function(){go(idx+1);},4000);}
