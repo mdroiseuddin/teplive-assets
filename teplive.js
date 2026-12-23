@@ -1188,3 +1188,22 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 /*TEP FIX7b remove extra ad above footer row*/
 (function(){function rm(){var row=document.querySelector('.tep-ad-row-footer');if(row){var p=row.previousElementSibling;if(p&&p.querySelector&&p.querySelector('ins.adsbygoogle,iframe,.adsterra-fallback'))p.remove();}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rm);else rm();setTimeout(rm,1700);})();
+/*TEP FIX8 regression: skeleton once, stable sections, original comment ad, real sticky*/
+(function(){"use strict";if(window.__tepFix8)return;window.__tepFix8=1;
+var skelSeen=0;
+function guardSkel(){document.querySelectorAll('.tep-post-skel').forEach(function(el){skelSeen++;if(skelSeen>1)el.remove();});}
+new MutationObserver(guardSkel).observe(document.documentElement,{childList:true,subtree:true});
+function adsterra(){var key="0e70e225aca1cf59e6314e708ec52481";return'<div class="tep-ad-cell tep-ad-adsterra"><iframe title="Advertisement" width="300" height="300" scrolling="no" frameborder="0" srcdoc="&lt;script&gt;atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};&lt;/script&gt;&lt;script src=\'https://www.highperformanceformat.com/'+key+'/invoke.js\'&gt;&lt;/script&gt;"></iframe></div>';}
+function adsense(){return'<div class="tep-ad-cell"><ins class="adsbygoogle" style="display:block;width:100%;height:100%" data-ad-client="ca-pub-9266148237599632" data-ad-slot="1148407706" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';}
+function run(){
+guardSkel();
+document.querySelectorAll('.tep-ad-row-comment').forEach(function(el){el.remove();});
+if(location.pathname!=="/"){var c=document.querySelector("#comments,.comments,.comment-section,[id*=comment]");if(c){var orig=null,n=c.nextElementSibling;while(n){if(n.querySelector&&n.querySelector("ins.adsbygoogle,iframe,.adsterra-fallback")&&!n.classList.contains("tep-ad-row")){orig=n;break;}n=n.nextElementSibling;}if(orig&&!orig.dataset.tepDone){orig.dataset.tepDone="1";orig.className+=" tep-ad-row tep-ad-row3 tep-comment-orig";orig.innerHTML=adsterra()+adsense()+adsterra();}}}
+document.querySelectorAll("main section,main .section,.section").forEach(function(el){el.style.setProperty("opacity","1","important");el.style.setProperty("visibility","visible","important");el.style.setProperty("transform","none","important");});
+var cat=null;document.querySelectorAll("h2,h3,h4").forEach(function(h){if((h.textContent||"").indexOf("ক্যাটাগরি")>-1)cat=h;});
+var side=cat?(cat.closest("aside,.sidebar")||cat.parentElement.parentElement):document.querySelector("aside,.sidebar");
+if(side&&innerWidth>860){var a=side;while(a&&a!==document.body){a.style.setProperty("overflow","visible","important");a=a.parentElement;}side.style.setProperty("position","sticky","important");side.style.setProperty("top","86px","important");side.style.setProperty("align-self","start","important");side.style.setProperty("height","fit-content","important");side.style.setProperty("max-height","calc(100vh - 96px)","important");side.style.setProperty("overflow-y","auto","important");side.classList.add("tep-sticky-real");}
+document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(function(el){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+setTimeout(run,1800);setTimeout(guardSkel,2600);
+})();
