@@ -486,3 +486,7 @@ footer a[href*='facebook'],footer a[href*='telegram'],footer a[href*='whatsapp']
 
 aside li,.sidebar li,.widget li{padding:5px 0!important;margin:0!important;min-height:0!important}aside li a,.sidebar li a{min-height:0!important;padding:4px 0!important}
 
+/*TEP FIX8 stable sections + real sticky*/
+main section,main .section,.section{opacity:1!important;visibility:visible!important;transform:none!important}
+.tep-sticky-real{scrollbar-width:thin}
+@media(max-width:860px){.tep-sticky-real{position:static!important;max-height:none!important;overflow:visible!important}}
