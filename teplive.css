@@ -517,3 +517,4 @@ main article li:has(>a[href*="/search/label/"]){min-height:0!important;padding:1
 html.tep-locked,body.tep-locked{overflow:auto!important}
 @media(min-width:861px){.tep-post-skel,.header-post-skeleton{display:none!important}}
 .sidebar a[href*="/search/label/"],aside a[href*="/search/label/"],main article a[href*="/search/label/"]{font-size:16px!important;line-height:1.45!important;padding-top:3px!important;padding-bottom:3px!important}
+main a[href*="/search/label/"] span{font-size:16px!important;line-height:1.45!important}
