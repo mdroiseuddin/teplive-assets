@@ -1110,7 +1110,7 @@ setTimeout(function(){document.querySelectorAll('.header-post-skeleton,.skeleton
    >>> EDITABLE AD SLOT: change image URL + link + alt text below <<<
    Leave image empty ("") to show the বিজ্ঞাপন placeholder box.
    ===================================================================== */
-var TEP_HERO_AD={image:"",link:"#",alt:"বিজ্ঞাপন"};
+var TEP_HERO_AD={image:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",link:"/search/label/%E0%A6%B6%E0%A7%87%E0%A7%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0",alt:"শেয়ার বাজার বিজ্ঞাপন"};
 (function(){"use strict";
 if(location.pathname!=="/"&&location.pathname!=="")return;
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -1142,5 +1142,17 @@ var carEl=sec.querySelector(".tep-car");carEl.addEventListener("mouseenter",func
 sec.querySelectorAll(".tep-tab-btn").forEach(function(b){b.addEventListener("click",function(){sec.querySelectorAll(".tep-tab-btn").forEach(function(x){x.classList.toggle("on",x===b);});sec.querySelectorAll(".tep-tab-pane").forEach(function(pn,j){pn.classList.toggle("on",j===+b.getAttribute("data-p"));});});});
 }
 function start(){Promise.all([feed("/feeds/posts/default?alt=json&max-results=15"),feed("/feeds/posts/default/-/"+encodeURIComponent("এডিটর্স চয়েস")+"?alt=json&max-results=5").catch(function(){return[];})]).then(function(r){build(r[0],r[1]);}).catch(function(){});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+/*TEP FIX5 2026-12-24 dynamic lead lines + ad rows + AdSense loader*/
+(function(){"use strict";
+function leadLines(){var h=document.querySelector(".tep-lead h2"),p=document.querySelector(".tep-lead p");if(!h||!p)return false;var lh=parseFloat(getComputedStyle(h).lineHeight)||44,lines=Math.max(1,Math.round(h.offsetHeight/lh));p.style.webkitLineClamp=(lines>=2?4:5);p.setAttribute("data-title-lines",lines);return true;}
+var tries=0,iv=setInterval(function(){if(leadLines()||++tries>40)clearInterval(iv);},250);window.addEventListener("resize",leadLines);
+function adIns(slot){return'<div class="tep-ad-cell"><ins class="adsbygoogle" style="display:block;width:100%;height:250px" data-ad-client="ca-pub-9779227724548926" data-ad-slot="'+slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';}
+function adRow(cls,n){var slots=["1148407706","4129545214","7322668855","4086706661"],d=document.createElement("div");d.className="tep-ad-row "+cls;d.innerHTML=slots.slice(0,n).map(adIns).join("");return d;}
+function pushAds(){document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(function(el){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});}
+function loadAds(){if(!document.querySelector('script[src*="adsbygoogle.js"]')){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9779227724548926";s.onload=pushAds;document.head.appendChild(s);}pushAds();setTimeout(pushAds,1500);setTimeout(pushAds,4000);}
+function insertAds(){if(location.pathname!=="/"&&location.pathname!=="")return;if(!document.querySelector(".tep-ad-row-section")){var sec=document.querySelector(".post-grid-container");if(sec){var host=sec.closest("section")||sec;host.parentNode.insertBefore(adRow("tep-ad-row-section",4),host.nextSibling);}}if(!document.querySelector(".tep-ad-row-footer")){var f=document.querySelector("footer");if(f)f.parentNode.insertBefore(adRow("tep-ad-row-footer",3),f);}}
+function start(){insertAds();loadAds();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
