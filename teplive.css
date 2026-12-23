@@ -490,3 +490,8 @@ aside li,.sidebar li,.widget li{padding:5px 0!important;margin:0!important;min-h
 main section,main .section,.section{opacity:1!important;visibility:visible!important;transform:none!important}
 .tep-sticky-real{scrollbar-width:thin}
 @media(max-width:860px){.tep-sticky-real{position:static!important;max-height:none!important;overflow:visible!important}}
+.tep-float-cat{position:fixed;right:24px;top:96px;width:300px;max-height:calc(100vh - 120px);overflow:auto;background:#fff;border:1px solid #e5eaf1;padding:16px 18px;z-index:60;box-shadow:0 8px 28px rgba(15,23,42,.08);transition:opacity .25s}
+.tep-float-cat h3{margin:0 0 10px;font-size:18px;color:#141a22;border-bottom:2px solid #d9232e;padding-bottom:8px}
+.tep-float-cat a{display:block;padding:6px 0;color:#2b3440;text-decoration:none;font-size:15.5px;border-bottom:1px solid #eef2f6}
+.tep-float-cat a:hover{color:#d9232e}
+@media(max-width:1199px){.tep-float-cat{display:none!important}}
