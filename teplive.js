@@ -1186,3 +1186,5 @@ document.querySelectorAll("aside,.sidebar,.category-widget,.widget").forEach(fun
 push();setTimeout(push,1500);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();setTimeout(run,1600);
 })();
+/*TEP FIX7b remove extra ad above footer row*/
+(function(){function rm(){var row=document.querySelector('.tep-ad-row-footer');if(row){var p=row.previousElementSibling;if(p&&p.querySelector&&p.querySelector('ins.adsbygoogle,iframe,.adsterra-fallback'))p.remove();}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rm);else rm();setTimeout(rm,1700);})();
