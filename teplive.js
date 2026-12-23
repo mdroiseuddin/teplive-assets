@@ -329,7 +329,7 @@
 #funny-donate-widget.is-sad { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); animation: shake 0.5s ease-in-out; }
 #funny-donate-widget.is-sad #fdw-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
 
-/* Community Join Widgets & Zero-Flash Popup (Full Responsive) */
+/* Community Join Widgets (Full Responsive) */
 .community-join-wrapper {
     background: var(--bg-white); border: 1px solid var(--brand-200); border-radius: 8px;
     padding: 24px 20px; margin: 25px 0; text-align: center; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
@@ -348,39 +348,6 @@
 .btn-join.wa-join { background: #186100; }
 .btn-join i { font-size: 18px; }
 @media (max-width: 640px) { .btn-join { flex: 1 1 100%; width: 100%; } }
-
-.community-popup-overlay {
-    position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); z-index: 999999 !important;
-    align-items: center; justify-content: center; opacity: 0; visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-.community-popup-overlay.show { display: flex !important; opacity: 1 !important; visibility: visible !important; }
-.community-popup-content {
-    background: var(--bg-white); width: 92%; max-width: 420px; border-radius: 12px; padding: 32px 24px;
-    position: relative; transform: scale(0.95) translateY(16px); transition: transform 0.3s ease-out;
-    text-align: center; border: 1px solid var(--brand-100); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-    max-height: 90vh; overflow-y: auto;
-}
-.community-popup-overlay.show .community-popup-content { transform: scale(1) translateY(0); }
-@media (max-width: 480px) {
-    .community-popup-content { padding: 24px 16px; }
-    .community-popup-content .community-title { font-size: 20px !important; }
-    .community-popup-content .community-desc { font-size: 15px !important; margin-bottom: 16px; }
-    .popup-icon-top { width: 48px; height: 48px; font-size: 22px; margin-bottom: 12px; }
-}
-.popup-close-btn {
-    position: absolute; top: 12px; right: 12px; background: var(--brand-50); color: var(--text-muted);
-    width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
-    font-size: 16px; cursor: pointer; transition: all 0.2s ease;
-}
-.popup-close-btn:hover { background: #fef2f2; color: var(--brand-red); }
-.popup-icon-top {
-    width: 56px; height: 56px; background: var(--brand-50); border-radius: 12px;
-    display: flex; align-items: center; justify-content: center; font-size: 26px;
-    color: var(--brand-accent); margin: 0 auto 16px auto;
-}
-
 /* Full Print Media CSS with Teplive.com Watermark Restored */
 @media print {
     body { background: #fff !important; color: #000 !important; overflow: visible !important; }
@@ -991,47 +958,21 @@
             });
         }, { passive: true });
 
-        // ZERO-FLASH COMMUNITY JOIN POPUP (Smoothly appears after 5.5s)
-        const popup = document.getElementById("joinCommunityPopup"), closePopupBtn = document.getElementById("closePopupBtn");
-        if (popup && closePopupBtn) {
-            if (!sessionStorage.getItem("teplive_community_popup")) {
-                setTimeout(function () {
-                    popup.style.display = "flex";
-                    requestAnimationFrame(function () { requestAnimationFrame(function () { popup.classList.add("show"); }); });
-                }, 5500);
             }
-            const closePopup = function () {
-                popup.classList.remove("show");
-                setTimeout(function () { popup.style.display = "none"; }, 300);
-                sessionStorage.setItem("teplive_community_popup", "true");
-            };
-            closePopupBtn.addEventListener("click", closePopup);
-            popup.addEventListener("click", function (e) { if (e.target === popup) closePopup(); });
-        }
-    }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initTeplive);
     else initTeplive();
 })();
-/* Teplive V5 UX: tables, popup 20s/first-click close, lazy images. No design/URL/AdSense change. */
+/* Teplive V5 UX: tables, lazy images. No design/URL/AdSense change. */
 (function(){"use strict";function ready(f){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();}
 ready(function(){
 try{document.querySelectorAll(".post-body table,.entry-content table,article table").forEach(function(t){if(t.parentElement&&t.parentElement.classList.contains("tp-table-wrap"))return;var w=document.createElement("div");w.className="tp-table-wrap";w.setAttribute("role","region");w.setAttribute("aria-label","Scrollable table");w.tabIndex=0;t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}
 try{document.querySelectorAll("img:not([loading])").forEach(function(im,i){if(i>1){im.loading="lazy";im.decoding="async";}});}catch(e){}
-var popup=document.querySelector(".community-popup-overlay")||document.getElementById("joinCommunityPopup");if(!popup)return;
-var KEY="tp_popup_dismissed_until",dismissed=0;try{dismissed=+localStorage.getItem(KEY)||0;}catch(e){}
-function close(ev){if(ev){ev.preventDefault();ev.stopPropagation();}popup.classList.remove("show","tp-v5-show");popup.classList.add("tp-v5-closed");popup.style.setProperty("display","none","important");document.body.style.overflow="";try{localStorage.setItem(KEY,String(Date.now()+7*864e5));sessionStorage.setItem("communityPopupClosed","true");}catch(e){}}
-var btn=popup.querySelector(".popup-close-btn,button,[id*=close i]");if(btn){btn.setAttribute("aria-label","Close");btn.style.setProperty("pointer-events","auto","important");btn.style.setProperty("z-index","2147483001","important");["pointerdown","touchstart","click"].forEach(function(t){btn.addEventListener(t,close,true);});}
-popup.addEventListener("pointerdown",function(ev){if(ev.target===popup)close(ev);},true);
-document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&popup.classList.contains("tp-v5-show"))close(ev);},true);
-if(Date.now()<dismissed){popup.classList.add("tp-v5-closed");return;}
-setTimeout(function(){if(Date.now()<dismissed)return;popup.classList.remove("tp-v5-closed");popup.style.removeProperty("display");popup.classList.add("show","tp-v5-show");if(btn)btn.focus({preventScroll:true});},20000);
 });})();
-(function(){var p=document.querySelector(".community-popup-overlay");if(p)p.style.setProperty("display","none","important");})();
 
 (function(){function w(){document.querySelectorAll("#article-content table").forEach(function(t){if(t.parentElement.classList.contains("tp-table-wrap"))return;var d=document.createElement("div");d.className="tp-table-wrap";d.tabIndex=0;t.parentNode.insertBefore(d,t);d.appendChild(t);});}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",w):w();})();
-/* V6: single V5 popup (disable legacy 5.5s controller), main labels only, image/a11y */
-(function(){"use strict";try{sessionStorage.setItem("teplive_community_popup","true");}catch(e){}
+/* V6: main labels only, image/a11y */
+(function(){"use strict";
 function v6(){try{document.querySelectorAll("img").forEach(function(im,i){if(!im.getAttribute("width"))im.setAttribute("width","800");if(!im.getAttribute("height"))im.setAttribute("height","450");if(i>0){im.loading="lazy";im.decoding="async";}else{im.setAttribute("fetchpriority","high");}var a=im.closest("a");if(a&&a.querySelector("h2,h3")&&im.alt&&a.textContent.indexOf(im.alt)>-1)im.alt="";});}catch(e){}
 try{document.querySelectorAll("button:not([aria-label])").forEach(function(b){if(!b.textContent.trim())b.setAttribute("aria-label","Button");});}catch(e){}
 try{var keep=["চাকরির খবর","সরকারি চাকরি","শিক্ষা","ভর্তি","HSC","SSC","প্রযুক্তি","চাকরি","জাতীয়","বাংলাদেশ","খেলাধুলা","বিনোদন"];document.querySelectorAll("aside a[href*='/search/label/'],.sidebar a[href*='/search/label/'],.label-widget a[href*='/search/label/'],.widget.Label a[href*='/search/label/']").forEach(function(a){var t=a.textContent.trim();if(!keep.some(function(k){return t.indexOf(k)>-1;})){var li=a.closest("li")||a;li.style.display="none";}});}catch(e){}
