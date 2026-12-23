@@ -1171,3 +1171,18 @@ function start(){skeleton();ads();join();setTimeout(join,1300);}
 skeleton();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+/*TEP FIX7 remove extra footer ad, comment ad row, join buttons, post skeleton, sticky*/
+(function(){"use strict";
+function adsterra(){var key="0e70e225aca1cf59e6314e708ec52481";return'<div class="tep-ad-cell tep-ad-adsterra"><iframe title="Advertisement" width="300" height="300" scrolling="no" frameborder="0" srcdoc="&lt;script&gt;atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};&lt;/script&gt;&lt;script src=\'https://www.highperformanceformat.com/'+key+'/invoke.js\'&gt;&lt;/script&gt;"></iframe></div>';}
+function adsense(){return'<div class="tep-ad-cell"><ins class="adsbygoogle" style="display:block;width:100%;height:100%" data-ad-client="ca-pub-9779227724548926" data-ad-slot="1148407706" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';}
+function push(){document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(function(el){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});}
+function run(){
+var f=document.querySelector("footer,.footer");
+if(f){var prev=f.previousElementSibling;while(prev&&!prev.classList.contains("tep-ad-row")){var t=prev;prev=prev.previousElementSibling;if(t.querySelector&&t.querySelector("ins.adsbygoogle,.adsterra-fallback,iframe"))t.remove();}}
+if(location.pathname!=="/"&&!document.querySelector(".tep-ad-row-comment")){var c=document.querySelector("#comments,.comments,.comment-section,[id*=comment]");if(c){var d=document.createElement("div");d.className="tep-ad-row tep-ad-row3 tep-ad-row-comment";d.innerHTML=adsterra()+adsense()+adsterra();c.parentNode.insertBefore(d,c.nextSibling);}}
+document.querySelectorAll("a[href*='facebook'],a[href*='telegram'],a[href*='t.me'],a[href*='whatsapp'],a[href*='wa.me']").forEach(function(a){var h=a.href||"";var bg=h.indexOf("facebook")>-1?"#1877f2":(h.indexOf("whatsapp")>-1||h.indexOf("wa.me")>-1)?"#1faa55":"#229ed9";if(a.closest("footer,.footer"))return;a.style.setProperty("background",bg,"important");a.style.setProperty("color","#fff","important");a.style.setProperty("opacity","1","important");a.style.setProperty("visibility","visible","important");});
+if(location.pathname!=="/"&&!document.querySelector(".tep-post-skel")){var art=document.querySelector("article,.post-body,.entry-content");if(art){var s=document.createElement("div");s.className="tep-post-skel";s.setAttribute("aria-hidden","true");s.innerHTML='<div class="tep-sk tep-sk-ptitle"></div><div class="tep-sk tep-sk-pmeta"></div><div class="tep-sk tep-sk-pimg"></div><div class="tep-sk tep-sk-line"></div><div class="tep-sk tep-sk-line"></div><div class="tep-sk tep-sk-line short"></div>';art.parentNode.insertBefore(s,art);setTimeout(function(){s.remove();},900);}}
+document.querySelectorAll("aside,.sidebar,.category-widget,.widget").forEach(function(el){if(el.querySelector("a[href*='/search/label/']"))el.classList.add("tep-sticky");});
+push();setTimeout(push,1500);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();setTimeout(run,1600);
+})();
