@@ -1156,3 +1156,5 @@ function insertAds(){if(location.pathname!=="/"&&location.pathname!=="")return;i
 function start(){insertAds();loadAds();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+/*TEP FIX5 join contrast tagger*/
+(function(){function fix(){document.querySelectorAll("h3,h4").forEach(function(h){var t=h.textContent||"";if(t.indexOf("যুক্ত থাকুন")>-1||t.indexOf("কমিউনিটিতে যুক্ত")>-1||t.indexOf("join করুন")>-1){var box=h.parentElement;if(!box)return;box.style.setProperty("background","#0f2a4a","important");box.style.setProperty("color","#fff","important");h.style.setProperty("color","#fff","important");box.querySelectorAll("p,span,div").forEach(function(el){if(!el.querySelector("a"))el.style.setProperty("color","#dbeafe","important");});box.querySelectorAll("a").forEach(function(a){a.style.setProperty("color","#fff","important");});}});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();setTimeout(fix,1200);})();
