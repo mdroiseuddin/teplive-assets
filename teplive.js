@@ -7,9 +7,9 @@
 
 /* >>> EDITABLE HERO AD SLOT: image URL ফাঁকা ("") রাখলে প্লেসহোল্ডার দেখাবে <<< */
 window.TEP_HERO_AD = {
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
-    link: "/search/label/%E0%A6%B6%E0%A7%87%E0%A7%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0",
-    alt: "শেয়ার বাজার বিজ্ঞাপন"
+    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPhfp_-ZOGHo3y1pLmeeVUqYuhxlvTimsFilXouhcSuv5aFDENudVYK-Ahh5eb12jxXt-e5mPO_VOiEQm_FSwavL4i3QK19oigEVos3XPG-22qZBsNPPnwGLtc_CeadxRHQTyPS2aAT1NfFAqu-awvdNkAM8hmgUnDGc5og9WKukS8FFzXBsIJJyQPlA/s16000-rw/image.png",
+    link: "https://buykori.com/",
+    alt: "Buykori Site"
 };
 
 (function () {
@@ -571,6 +571,37 @@ html.tp-font-loading body .post-meta-bar * {
     .tep-hero2-grid {
         grid-template-columns: minmax(0, 1fr) 340px;
         gap: 32px;
+    }
+}
+
+/* Hero Left Column Horizontal Responsive Ad */
+.tep-hero-bottom-ad {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 90px;
+    margin: 18px 0 0;
+    padding: 0;
+    text-align: center;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    box-sizing: border-box;
+}
+.tep-hero-bottom-ad ins.adsbygoogle {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+.tep-hero-bottom-ad.collapsed-ad {
+    display: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+@media (max-width: 767px) {
+    .tep-hero-bottom-ad {
+        min-height: 100px;
+        margin: 14px 0 4px;
     }
 }
 
@@ -1734,6 +1765,9 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
                     '</div>' +
                   '</div>' +
                   belowHtml +
+                  '<div class="tep-hero-bottom-ad">' +
+                    '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="9727904210" data-ad-format="horizontal" data-full-width-responsive="true"></ins>' +
+                  '</div>' +
                 '</div>' +
                 '<aside class="tep-side"><div class="tep-side-inner">' +
                   adHtml +
@@ -1818,6 +1852,47 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
         });
 
         registerStickyEl(sec.querySelector(".tep-side-inner"));
+
+        // Hero Bottom Responsive Ad (Safe Single Push + Collapse on Unfilled)
+        (function initHeroBottomAd(tries) {
+            tries = tries || 0;
+            const wrap = sec.querySelector(".tep-hero-bottom-ad");
+            if (!wrap) return;
+            const ins = wrap.querySelector("ins.adsbygoogle");
+            if (!ins) return;
+
+            if (!wrap.getAttribute("data-ad-obs")) {
+                wrap.setAttribute("data-ad-obs", "1");
+                const syncStatus = function () {
+                    const st = ins.getAttribute("data-ad-status");
+                    if (st === "unfilled") {
+                        wrap.classList.add("collapsed-ad");
+                        scheduleStickyUpdate();
+                    } else if (st === "filled") {
+                        scheduleStickyUpdate();
+                    }
+                };
+                if (window.MutationObserver) {
+                    new MutationObserver(syncStatus).observe(ins, {
+                        attributes: true,
+                        attributeFilter: ["data-ad-status"]
+                    });
+                }
+                syncStatus();
+            }
+
+            if (ins.getAttribute("data-adsbygoogle-status") || ins.getAttribute("data-tep-queued")) return;
+            if (!monetizationLoaded) return;
+
+            if (wrap.offsetWidth === 0 && tries < 20) {
+                setTimeout(function () { initHeroBottomAd(tries + 1); }, 250);
+                return;
+            }
+            if (wrap.offsetWidth === 0) return;
+            ins.setAttribute("data-tep-queued", "1");
+            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        })(0);
+
         return true;
     }
 
