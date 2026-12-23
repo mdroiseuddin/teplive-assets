@@ -483,3 +483,6 @@ footer .tep-join-min,footer .community-join-wrapper,.footer .tep-join-min{backgr
 a[href*='facebook']{background:#1877f2!important;color:#fff!important}a[href*='telegram'],a[href*='t.me']{background:#229ed9!important;color:#fff!important}a[href*='whatsapp'],a[href*='wa.me']{background:#1faa55!important;color:#fff!important}
 footer a[href*='facebook'],footer a[href*='telegram'],footer a[href*='whatsapp'],.footer a[href*='facebook'],.footer a[href*='telegram'],.footer a[href*='whatsapp']{background:transparent!important;color:inherit!important}
 @media(max-width:860px){.tep-ad-row3{grid-template-columns:minmax(0,1fr)!important}.tep-ad-row3 .tep-ad-cell{aspect-ratio:auto;min-height:300px}.tep-sticky{position:static!important}}
+
+aside li,.sidebar li,.widget li{padding:5px 0!important;margin:0!important;min-height:0!important}aside li a,.sidebar li a{min-height:0!important;padding:4px 0!important}
+
