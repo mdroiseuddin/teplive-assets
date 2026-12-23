@@ -472,3 +472,14 @@ footer .tep-join-min,footer .community-join-wrapper,.footer .tep-join-min{backgr
 .post-body hr,.entry-content hr,.post-content hr{display:none!important}
 @media(max-width:1100px){.tep-skel-wrap{grid-template-columns:minmax(0,1fr) 390px}}
 @media(max-width:860px){.tep-skel-wrap{grid-template-columns:minmax(0,1fr);padding:14px}.tep-skel-top{grid-template-columns:minmax(0,1fr)}.tep-skel-below{grid-template-columns:minmax(0,1fr)}.tep-skel-side{border-left:0;padding-left:0}.tep-sk-thumb{flex-basis:128px;width:128px;height:72px}.tep-below-item>a:last-child{flex-basis:128px}.tep-below-item img{width:128px!important;height:72px!important}.tep-ad-row3{grid-template-columns:minmax(0,1fr)!important}}
+/*TEP FIX7 1:1 ad rows, sticky, category gaps, post skeleton, join buttons*/
+.tep-ad-row3 .tep-ad-cell{aspect-ratio:1/1;min-height:0;display:flex;align-items:center;justify-content:center}
+.tep-ad-row3 .tep-ad-cell ins{width:100%!important;height:100%!important;min-height:250px}
+.tep-ad-row3 .tep-ad-adsterra iframe{width:300px;height:300px;max-width:100%;display:block;margin:auto}
+.tep-sticky{position:sticky!important;top:86px;align-self:start}
+.sidebar a[href*='/search/label/'],aside a[href*='/search/label/'],.category-widget a{padding-top:6px!important;padding-bottom:6px!important;margin:2px 0!important;min-height:0!important;line-height:1.4!important}
+.tep-post-skel{margin:0 0 18px}.tep-sk-ptitle{height:44px;margin-bottom:12px}.tep-sk-pmeta{height:18px;width:45%;margin-bottom:16px}.tep-sk-pimg{aspect-ratio:16/9;margin-bottom:16px}
+.post-body .ad-container,.entry-content .ad-container,.ad-container ins.adsbygoogle{width:100%!important;min-height:250px!important;display:block!important}
+a[href*='facebook']{background:#1877f2!important;color:#fff!important}a[href*='telegram'],a[href*='t.me']{background:#229ed9!important;color:#fff!important}a[href*='whatsapp'],a[href*='wa.me']{background:#1faa55!important;color:#fff!important}
+footer a[href*='facebook'],footer a[href*='telegram'],footer a[href*='whatsapp'],.footer a[href*='facebook'],.footer a[href*='telegram'],.footer a[href*='whatsapp']{background:transparent!important;color:inherit!important}
+@media(max-width:860px){.tep-ad-row3{grid-template-columns:minmax(0,1fr)!important}.tep-ad-row3 .tep-ad-cell{aspect-ratio:auto;min-height:300px}.tep-sticky{position:static!important}}
