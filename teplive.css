@@ -508,3 +508,7 @@ main section,main .section,.section{opacity:1!important;visibility:visible!impor
 #article-content iframe,.post-body-content iframe{max-width:100%!important}
 .tep-ad-row .tep-ad-cell{aspect-ratio:auto!important;overflow:hidden!important;padding:0!important}
 .tep-ad-row .tep-ad-cell ins.adsbygoogle{width:100%!important;height:100%!important;min-height:0!important;display:block!important}
+.sidebar a[href*="/search/label/"],aside a[href*="/search/label/"],.label-widget a[href*="/search/label/"]{min-height:0!important;height:auto!important;padding:2px 0!important;margin:0!important;line-height:1.3!important}
+.sidebar li:has(>a[href*="/search/label/"]),aside li:has(>a[href*="/search/label/"]){min-height:0!important;padding:1px 0!important;margin:0!important;line-height:1.3!important;border:0!important}
+main article a[href*="/search/label/"]{min-height:0!important;height:auto!important;padding-top:2px!important;padding-bottom:2px!important;margin-top:0!important;margin-bottom:0!important;line-height:1.3!important}
+main article li:has(>a[href*="/search/label/"]){min-height:0!important;padding:1px 0!important;margin:0!important;line-height:1.3!important}
