@@ -519,10 +519,41 @@ html.tep-locked,body.tep-locked{overflow:auto!important}
 .sidebar a[href*="/search/label/"],aside a[href*="/search/label/"],main article a[href*="/search/label/"]{font-size:16px!important;line-height:1.45!important;padding-top:3px!important;padding-bottom:3px!important}
 main a[href*="/search/label/"] span{font-size:16px!important;line-height:1.45!important}
 /* =====================================================================
-   POST PAGE HEADER GAP, SIDEBAR (NO SCROLLBAR), CATEGORY & RESPONSIVE FIX
+   POST PAGE HEADER GAP, SIDEBAR, UNIFIED FONT (ZERO JUMP) & RESPONSIVE FIX
    ===================================================================== */
 
-/* ১. হেডারের উপরের ফাঁকা জায়গা ও ১৯২০px লক সম্পূর্ণ বন্ধ */
+/* ১. SolaimanLipi ফন্ট - font-display: swap (সাদা স্ক্রিন/লাফ বন্ধ) */
+@font-face {
+    font-family: "SolaimanLipi";
+    font-display: swap;
+    font-weight: 400;
+    src: url("https://fonts.maateen.me/solaiman-lipi/solaimanlipi-normal-v1.0.woff2") format("woff2");
+}
+@font-face {
+    font-family: "SolaimanLipi";
+    font-display: swap;
+    font-weight: 700;
+    src: url("https://fonts.maateen.me/solaiman-lipi/solaimanlipi-bold-v1.0.woff2") format("woff2");
+}
+
+/* ২. একক রেসপন্সিভ ফন্ট ভ্যারিয়েবল (পোস্ট বডি + ক্যাটাগরি একই সাইজ) */
+:root {
+    --tp-content-ff: "SolaimanLipi", "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif;
+    --tp-content-fs: 17px;
+    --tp-content-lh: 1.7;
+}
+@media (min-width: 768px) {
+    :root {
+        --tp-content-fs: 18px;
+    }
+}
+@media (min-width: 1024px) {
+    :root {
+        --tp-content-fs: 19px;
+    }
+}
+
+/* ৩. হেডারের উপরের ফাঁকা জায়গা ও ১৯২০px লক সম্পূর্ণ বন্ধ */
 html,
 body,
 html.tep-locked,
@@ -550,8 +581,19 @@ html body .tep-float-cat,
 html body .tep-post-skel {
     display: none !important;
 }
+html.tp-font-loading body .post-title-main,
+html.tp-font-loading body .post-meta-bar,
+html.tp-font-loading body .post-body-content > p:first-of-type {
+    color: inherit !important;
+    background: none !important;
+    animation: none !important;
+}
+html.tp-font-loading body .post-title-main *,
+html.tp-font-loading body .post-meta-bar * {
+    visibility: visible !important;
+}
 
-/* ২. পোস্ট পেজ সম্পূর্ণ রেসপন্সিভ গ্রিড (মোবাইল + ট্যাবলেট + ডেস্কটপ) */
+/* ৪. পোস্ট পেজ স্থির রেসপন্সিভ গ্রিড (প্রথম থেকেই একই লেআউট) */
 html body article.single-post-wrapper,
 html body #single-post-view {
     display: block !important;
@@ -597,7 +639,22 @@ html body .single-post-flex > aside.home-sidebar-col {
     }
 }
 
-/* ৩. সাইডবারে স্ক্রলবার শূন্য ও কোনো কিছু ঢেকে যাবে না */
+/* ৫. পোস্ট বডির কন্টেন্ট ও ফন্ট লক (কোনো জাম্প হবে না) */
+html body #article-content,
+html body #article-content p,
+html body #article-content li,
+html body .post-body-content,
+html body .post-body-content p,
+html body .post-body-content li,
+html body .post-body,
+html body .post-body p,
+html body .post-body li {
+    font-family: var(--tp-content-ff) !important;
+    font-size: var(--tp-content-fs) !important;
+    line-height: var(--tp-content-lh) !important;
+}
+
+/* ৬. সাইডবারে স্ক্রলবার শূন্য ও কোনো কিছু ঢেকে যাবে না */
 html body .single-post-flex > aside.home-sidebar-col,
 html body aside.home-sidebar-col,
 html body .sidebar-sticky,
@@ -625,15 +682,22 @@ html body .tep-sticky-real {
     box-sizing: border-box !important;
 }
 
-/* ৪. ক্যাটাগরি আইটেম: পরিষ্কার লাইন, সেম ফন্ট-সাইজ ও আইকন-ব্যাজ অ্যালাইনমেন্ট */
+/* ৭. ক্যাটাগরি লিস্ট: ৫+ পোস্ট ও শীর্ষ ১২টি, পোস্ট বডির সমান ফন্ট */
 html body .label-widget-list,
-html body .widget.Label ul {
+html body .widget.Label ul,
+html body .widget-label ul {
     list-style: none !important;
     margin: 0 !important;
     padding: 0 !important;
 }
+html body .label-widget-list li.tep-cat-hide,
+html body .widget.Label li.tep-cat-hide,
+html body .widget-label li.tep-cat-hide {
+    display: none !important;
+}
 html body .label-widget-list li,
-html body .widget.Label li {
+html body .widget.Label li,
+html body .widget-label li {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -643,28 +707,43 @@ html body .widget.Label li {
     border-bottom: 1px solid var(--border-color, #e5e7eb) !important;
 }
 html body .label-widget-list li:last-child,
-html body .widget.Label li:last-child {
+html body .widget.Label li:last-child,
+html body .widget-label li:last-child {
     border-bottom: none !important;
 }
 html body .label-widget-list li > a,
-html body .widget.Label li > a {
+html body .widget.Label li > a,
+html body .widget-label li > a {
     flex: 1 1 auto !important;
-    width: 100% !important;
     min-width: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 8px !important;
-    font-size: 18px !important; /* JS সরাসরি পোস্ট বডির আসল সাইজে আপডেট করবে */
-    line-height: 1.55 !important;
-    padding: 8px 0 !important;
+    font-family: var(--tp-content-ff) !important;
+    font-size: var(--tp-content-fs) !important;
+    line-height: 1.5 !important;
+    padding: 9px 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
     color: var(--text-dark, #1f2937) !important;
     font-weight: 500 !important;
     text-decoration: none !important;
     word-break: break-word !important;
     overflow-wrap: break-word !important;
 }
-html body .label-widget-list .label-count {
+html body .label-widget-list li > a span:not(.label-count),
+html body .widget.Label li > a span:not(.label-count),
+html body .widget-label li > a span:not(.label-count) {
+    font-family: var(--tp-content-ff) !important;
+    font-size: var(--tp-content-fs) !important;
+    line-height: 1.5 !important;
+    padding: 0 !important;
+}
+html body .label-widget-list .label-count,
+html body .widget.Label .label-count,
+html body .widget-label .label-count,
+html body .widget.Label li > span[dir="ltr"] {
     margin-left: auto !important;
     flex-shrink: 0 !important;
     white-space: nowrap !important;
@@ -673,15 +752,19 @@ html body .label-widget-list .label-count {
     line-height: 1.3 !important;
 }
 
-/* ৫. পোস্ট বডির ইমেজ, আইফ্রেম ও টেবিল মোবাইলে রেসপন্সিভ */
+/* ৮. পোস্ট বডির ইমেজ, অ্যাড ও টেবিল মোবাইলে রেসপন্সিভ */
 html body .post-body-content img,
 html body #article-content img {
     max-width: 100% !important;
     height: auto !important;
 }
 html body .post-body-content iframe,
-html body #article-content iframe {
+html body #article-content iframe,
+html body .responsive-ad-wrapper,
+html body .tep-ad,
+html body .tep-mid-ad {
     max-width: 100% !important;
+    overflow-x: hidden !important;
 }
 html body .tp-table-wrap,
 html body .post-body-content div:has(> table),
