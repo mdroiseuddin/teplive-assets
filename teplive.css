@@ -410,3 +410,18 @@ html body .single-post-wrapper.single-post-wrapper{padding-top:0!important;margi
 .post-card h3,.grid-card h3,.news-card h3{margin-top:6px}
 @media(max-width:1100px){.tep-hero2-grid{grid-template-columns:minmax(0,1fr) 350px}}
 @media(max-width:860px){.tep-hero2-grid{grid-template-columns:minmax(0,1fr);gap:20px}.tep-hero2-top{grid-template-columns:minmax(0,1fr)}.tep-lead h2{font-size:24px}.tep-mid-item>a:last-child{flex-basis:128px}.tep-mid-item img{width:128px!important;height:72px!important}.tep-below{grid-template-columns:minmax(0,1fr)}.tep-below-item>a:last-child{flex-basis:112px}.tep-below-item img{width:112px!important;height:63px!important}.tep-side{padding-left:0}}
+/*TEP HERO2 fix 2026-12-24 FOUC skeleton, excerpt align, wider sidebar, circular dots*/
+html body .home-hero-layout,html.tep-locked body .home-hero-layout{display:none!important}
+.container:has(.home-hero-layout)::before{content:"";display:block;width:100%;height:920px;margin:18px auto 8px;border:1px solid #e3e8ef;background:linear-gradient(100deg,#eef2f7 40%,#f8fafc 50%,#eef2f7 60%);background-size:200% 100%;animation:tp-shimmer 1.2s infinite linear}
+html.tep-hero-ready .container:has(.home-hero-layout)::before{display:none}
+.tep-hero2-grid{grid-template-columns:minmax(0,1fr) 460px}
+.tep-hero2-top{align-items:stretch}
+.tep-lead{display:flex;flex-direction:column;height:100%}
+.tep-lead p{-webkit-line-clamp:6;font-size:17px;line-height:1.8}
+.tep-car-slide img{aspect-ratio:4/3}
+.tep-car-dot{width:9px;height:9px;border-radius:50%!important;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:transform .25s,background .25s}
+.tep-car-dot.on{width:9px;background:#fff;transform:scale(1.3)}
+.tep-car-btn{border-radius:50%!important}
+@media(max-width:1100px){.tep-hero2-grid{grid-template-columns:minmax(0,1fr) 390px}.container:has(.home-hero-layout)::before{height:1010px}}
+@media(max-width:860px){.tep-hero2-grid{grid-template-columns:minmax(0,1fr)}.tep-lead p{-webkit-line-clamp:4}.container:has(.home-hero-layout)::before{height:2620px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.container:has(.home-hero-layout)::before{animation:none}}
