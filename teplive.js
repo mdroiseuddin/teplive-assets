@@ -1397,17 +1397,7 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
         height: 40px;
     }
 }
-
-/* Full Print Media CSS (XML-এর .print-watermark-bg এর সাথে ডাবল ওয়াটারমার্ক এড়ানো হয়েছে) */
-@media print {
-    body { background: #fff !important; color: #000 !important; overflow: visible !important; }
-    .no-print, aside, nav, footer, header, .mobile-menu-overlay, .back-to-top, #funny-donate-widget, .responsive-ad-wrapper, .tep-adsterra-native-wrap, .site-topbar, .custom-lang-dropdown, #teplive-read-progress, #teplive-lightbox { display: none !important; }
-    .main-wrapper, .single-post-wrapper { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; background: transparent !important; box-shadow: none !important; border: none !important; position: static !important; }
-    #article-content { text-align: justify !important; color: #000; font-size: 11.5pt !important; line-height: 1.55; z-index: 10; position: relative; }
-    #article-title { text-align: left !important; font-size: 20pt !important; margin-bottom: 12px; }
-    h2, h3, h4 { text-align: left !important; page-break-after: avoid; }
-    img { max-width: 100% !important; page-break-inside: avoid; }
-}`;
+`;
         document.head.appendChild(extraStyle);
     }
 
