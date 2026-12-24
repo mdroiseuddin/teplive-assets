@@ -31,6 +31,7 @@ window.TEP_HERO_AD = window.TEP_HERO_AD || {
     const RAW_LOGO = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVXuH-IAqkrNpb0cQqMynYsXHEtCXNBEur46Klnrmzr55Cg_6ZGNI8koSxHm-QQxUZjBn8kDFpiF1Is56ENc4hvhWbqkC2o7TLy1AJ9oVCMSV5hpf9205uD49ph2jMEnTcScc96ZZQmIh4sz9w3mvNvZNMNMyVYwcSyGmnonriEzemShLDimuUy7LS/s1600-rw/teplive-logo-p.png";
     const ADSENSE_CLIENT = "ca-pub-9266148237599632";
     const ADSENSE_INARTICLE_SLOT = "9727904210";
+    const ADSENSE_HERO_SLOT = "8827322215";
     const GA4_ID = "G-EWGN73KQS1";
     const ADSTERRA_BANNER_KEY = "0e70e225aca1cf59e6314e708ec52481";
     const ADSTERRA_NATIVE_KEY = "dd6a675c1019324f6e641f160ca5fa9e";
@@ -115,6 +116,7 @@ html.tep-locked body {
     box-sizing: border-box !important;
 }
 *, *::before, *::after { box-sizing: border-box; }
+html body.tep-modal-open { overflow: hidden !important; }
 html body .main-wrapper { margin-top: 0 !important; overflow: visible !important; }
 html body #navbar-iframe,
 html body .navbar,
@@ -1380,20 +1382,31 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
     html body .community-join-wrapper .btn-join { flex: 1 1 100%; width: 100%; }
 }
 
-/* Full Print Media CSS with Teplive.com Watermark Preserved */
+/* Mobile Floating Button Safe Offset (Above AdSense Anchor Ads) */
+@media (max-width: 767px) {
+    #funny-donate-widget {
+        bottom: 76px !important;
+        left: 10px !important;
+        transform: scale(0.88);
+        transform-origin: left bottom;
+    }
+    .back-to-top {
+        bottom: 76px !important;
+        right: 12px !important;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Full Print Media CSS (XML-এর .print-watermark-bg এর সাথে ডাবল ওয়াটারমার্ক এড়ানো হয়েছে) */
 @media print {
     body { background: #fff !important; color: #000 !important; overflow: visible !important; }
-    .no-print, aside, nav, footer, header, .mobile-menu-overlay, .back-to-top, .responsive-ad-wrapper, .tep-adsterra-native-wrap, .site-topbar, .custom-lang-dropdown, #teplive-read-progress, #teplive-lightbox { display: none !important; }
+    .no-print, aside, nav, footer, header, .mobile-menu-overlay, .back-to-top, #funny-donate-widget, .responsive-ad-wrapper, .tep-adsterra-native-wrap, .site-topbar, .custom-lang-dropdown, #teplive-read-progress, #teplive-lightbox { display: none !important; }
     .main-wrapper, .single-post-wrapper { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; background: transparent !important; box-shadow: none !important; border: none !important; position: static !important; }
-    #article-content { text-align: justify !important; color: #000; font-size: 16pt !important; line-height: 1.6; z-index: 10; position: relative; }
-    #article-title { text-align: left !important; font-size: 26pt !important; margin-bottom: 15px; }
+    #article-content { text-align: justify !important; color: #000; font-size: 11.5pt !important; line-height: 1.55; z-index: 10; position: relative; }
+    #article-title { text-align: left !important; font-size: 20pt !important; margin-bottom: 12px; }
     h2, h3, h4 { text-align: left !important; page-break-after: avoid; }
     img { max-width: 100% !important; page-break-inside: avoid; }
-    body::after {
-        content: ""; position: fixed; inset: 0;
-        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZmlsbD0icmdiYSgwLDAsMCwwLjA4KSIgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1IDE1MCAxNTApIiBmb250LWZhbWlseT0iQXJpYWwiPlRlcGxpdmUuY29tPC90ZXh0Pjwvc3ZnPg==');
-        background-repeat: repeat; pointer-events: none; z-index: -1;
-    }
 }`;
         document.head.appendChild(extraStyle);
     }
@@ -1415,9 +1428,12 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
     }
 
     function stripHtml(h) {
-        const d = document.createElement("div");
-        d.innerHTML = h || "";
-        return (d.textContent || "").replace(/\s+/g, " ").trim();
+        if (!h) return "";
+        if (typeof DOMParser !== "undefined") {
+            const doc = new DOMParser().parseFromString(String(h), "text/html");
+            return (doc.body ? doc.body.textContent : "").replace(/\s+/g, " ").trim();
+        }
+        return String(h).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function toAsciiDigits(str) {
@@ -1446,7 +1462,7 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             return m ? toFastWebP(m[1], widthPx, heightPx) : toFastWebP(RAW_LOGO, widthPx, heightPx);
         }
         if (thumbUrl.indexOf("youtube.com") !== -1) {
-            return thumbUrl.replace("default.jpg", widthPx && widthPx >= 480 ? "hqdefault.jpg" : "mqdefault.jpg");
+            return thumbUrl.replace(/(?:maxres|sd|hq|mq)?default\.jpg/i, widthPx && widthPx >= 480 ? "hqdefault.jpg" : "mqdefault.jpg");
         }
         return toFastWebP(thumbUrl, widthPx, heightPx);
     }
@@ -1664,7 +1680,7 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
     }
 
     function insertHeroSkeleton() {
-        if (!IS_HOME || document.querySelector(".tep-hero2-live") || document.querySelector(".tep-hero2-skeleton")) return;
+        if (!IS_HOME || document.documentElement.classList.contains("tep-hero-fallback") || document.querySelector(".tep-hero2-live") || document.querySelector(".tep-hero2-skeleton")) return;
         const old = document.querySelector(".home-hero-layout");
         if (!old || !old.parentNode) return;
         const wrap = document.createElement("div");
@@ -1727,8 +1743,11 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             ? editors.slice(0, 7)
             : posts.slice(Math.min(5, Math.max(0, posts.length - 5)), 12);
 
-        const adHtml = adCfg.image
-            ? '<a class="tep-adslot tep-img-wrap" href="' + esc(safeUrl(adCfg.link)) + '" target="_blank" rel="sponsored noopener"><img src="' + esc(adCfg.image) + '" alt="' + esc(adCfg.alt) + '" width="600" height="500" loading="lazy" decoding="async" class="tep-fade-img"/></a>'
+        const heroAdSrc = adCfg.image && !/\.gif(\?|#|$)/i.test(adCfg.image)
+            ? toFastWebP(adCfg.image, 800)
+            : adCfg.image;
+        const adHtml = heroAdSrc
+            ? '<a class="tep-adslot tep-img-wrap" href="' + esc(safeUrl(adCfg.link)) + '" target="_blank" rel="sponsored noopener"><img src="' + esc(heroAdSrc) + '" alt="' + esc(adCfg.alt) + '" width="600" height="500" loading="lazy" decoding="async" class="tep-fade-img"/></a>'
             : '<a class="tep-adslot" href="' + esc(safeUrl(adCfg.link)) + '" aria-label="' + esc(adCfg.alt) + '"><span class="tep-ad-ph"><b>বিজ্ঞাপন</b><span>300 × 250 — এখানে আপনার বিজ্ঞাপন দিন</span></span></a>';
 
         function listHtml(arr) {
@@ -1766,7 +1785,7 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
                   '</div>' +
                   belowHtml +
                   '<div class="tep-hero-bottom-ad">' +
-                    '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="9727904210" data-ad-format="horizontal" data-full-width-responsive="true"></ins>' +
+                    '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="' + ADSENSE_HERO_SLOT + '" data-ad-format="horizontal" data-full-width-responsive="true"></ins>' +
                   '</div>' +
                 '</div>' +
                 '<aside class="tep-side"><div class="tep-side-inner">' +
@@ -1911,15 +1930,23 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             }
         } catch (e) {}
 
+        let heroFallbackDone = false;
+        let heroFallbackTimer = null;
+
         function applyHero(posts, editors) {
+            if (heroFallbackDone) return;
+            clearTimeout(heroFallbackTimer);
             if (!renderHero(posts, editors)) {
                 document.addEventListener("DOMContentLoaded", function () {
-                    renderHero(posts, editors);
+                    if (!heroFallbackDone) renderHero(posts, editors);
                 }, { once: true });
             }
         }
 
         function fallbackOldHero() {
+            if (document.querySelector(".tep-hero2-live") || heroFallbackDone) return;
+            heroFallbackDone = true;
+            clearTimeout(heroFallbackTimer);
             const sk = document.querySelector(".tep-hero2-skeleton");
             if (sk) sk.remove();
             document.documentElement.classList.add("tep-hero-fallback");
@@ -1947,7 +1974,7 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
                 try {
                     sessionStorage.setItem(HERO_CACHE_KEY, JSON.stringify({ ts: Date.now(), posts: posts, editors: editors }));
                 } catch (e) {}
-                if (!cached) applyHero(posts, editors);
+                if (!cached && !heroFallbackDone) applyHero(posts, editors);
             } else if (!cached) {
                 fallbackOldHero();
             }
@@ -1955,9 +1982,9 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             if (!cached) fallbackOldHero();
         });
 
-        setTimeout(function () {
+        heroFallbackTimer = setTimeout(function () {
             if (!document.querySelector(".tep-hero2-live")) fallbackOldHero();
-        }, 9000);
+        }, 3500);
     }
 
     // =========================================================================
@@ -1977,7 +2004,8 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
                 }
             }
         }
-        const nums = toAsciiDigits(raw || li.textContent || "").match(/\d+/g);
+        if (!raw) return null;
+        const nums = toAsciiDigits(raw).match(/\d+/g);
         return nums ? parseInt(nums[nums.length - 1], 10) : null;
     }
 
@@ -2319,24 +2347,28 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
         monetizationLoaded = true;
         bootGA4();
 
-        // Single In-Article AdSense Injection (Clean Spacing, Safe Density)
+        // Single In-Article AdSense Injection (Clean Spacing, Safe Density, Skip Quotes/Tables/Lists & Existing XML Slot)
         const postBody = document.getElementById("article-content");
-        if (postBody && !postBody.getAttribute("data-ads-injected")) {
+        if (postBody && !postBody.getAttribute("data-ads-injected") && !document.getElementById("tep-inarticle-ad")) {
             postBody.setAttribute("data-ads-injected", "1");
-            const paras = postBody.querySelectorAll(":scope > p");
-            const pList = paras.length >= 3 ? paras : postBody.querySelectorAll("p");
-            const pCount = pList.length;
+            const directParas = Array.prototype.slice.call(postBody.querySelectorAll(":scope > p"));
+            const safeParas = directParas.length >= 3
+                ? directParas
+                : Array.prototype.slice.call(postBody.querySelectorAll("p")).filter(function (p) {
+                    return !p.closest("blockquote, table, li, figure, details");
+                });
+            const pCount = safeParas.length;
             if (pCount >= 4) {
                 const numAds = pCount <= 8 ? 1 : (pCount <= 16 ? 2 : 3);
                 const interval = Math.floor(pCount / (numAds + 1));
                 for (let i = 1; i <= numAds; i++) {
                     const idx = i * interval;
-                    if (idx < pCount && pList[idx].parentNode) {
+                    if (idx < pCount && safeParas[idx].parentNode) {
                         const w = document.createElement("div");
                         w.className = "responsive-ad-wrapper no-print in-article-ad sk-ad-pending";
                         w.setAttribute("aria-label", "Advertisement");
                         w.innerHTML = `<div class="adsense-slot"><ins class="adsbygoogle" style="display:block;text-align:center;width:100%;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${ADSENSE_INARTICLE_SLOT}"></ins></div><div class="fallback-slot" data-fallback="adsterra" style="display:none;"></div>`;
-                        pList[idx].parentNode.insertBefore(w, pList[idx].nextSibling);
+                        safeParas[idx].parentNode.insertBefore(w, safeParas[idx].nextSibling);
                     }
                 }
             }
@@ -2346,7 +2378,8 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
         if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
             loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE_CLIENT, { crossorigin: "anonymous" });
         }
-        document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(function () {
+        document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status]):not([data-tep-queued])").forEach(function (ins) {
+            ins.setAttribute("data-tep-queued", "1");
             try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
         });
 
@@ -2404,8 +2437,12 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
     function initInReadLinks() {
         const c = document.getElementById("article-content") || document.querySelector(".post-body-content, .post-body, .entry-content");
         if (!c || document.querySelector(".tep-inread")) return;
-        const ps = c.querySelectorAll(":scope > p");
-        const list = ps.length >= 3 ? ps : c.querySelectorAll("p");
+        const ps = Array.prototype.slice.call(c.querySelectorAll(":scope > p"));
+        const list = ps.length >= 3
+            ? ps
+            : Array.prototype.slice.call(c.querySelectorAll("p")).filter(function (p) {
+                return !p.closest("blockquote, table, li, figure, details");
+            });
         if (list.length < 3 || !list[2].parentNode) return;
 
         let label = "";
@@ -2414,7 +2451,9 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
         if (pick) {
             const href = pick.getAttribute("href") || "";
             if (href.indexOf("/search/label/") !== -1) {
-                label = decodeURIComponent(href.split("/search/label/")[1].split("?")[0]);
+                try {
+                    label = decodeURIComponent(href.split("/search/label/")[1].split("?")[0].split("#")[0].replace(/\/+$/, ""));
+                } catch (e) {}
             }
         }
 
@@ -2582,12 +2621,12 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             if (featuredImg) {
                 const firstImg = postBody.querySelector("img");
                 if (firstImg) {
-                    const fileKey = function (u) { return String(u || "").split("?")[0].split("/").pop().toLowerCase(); };
+                    const fileKey = function (u) { return String(u || "").split("?")[0].split("#")[0].split("/").pop().split("=")[0].toLowerCase(); };
                     const fKey = fileKey(featuredImg.getAttribute("src") || featuredImg.currentSrc);
                     const iKey = fileKey(firstImg.getAttribute("src") || firstImg.currentSrc);
-                    if (fKey && iKey && fKey === iKey) {
-                        const p = firstImg.closest("a") || firstImg.parentElement;
-                        if (p && p.classList.contains("separator")) p.style.display = "none";
+                    if (fKey && iKey && fKey.length > 4 && fKey === iKey) {
+                        const wrap = firstImg.closest(".tr-caption-container, .separator");
+                        if (wrap) wrap.style.display = "none";
                         else firstImg.style.display = "none";
                     }
                 }
@@ -2612,7 +2651,7 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             lb.innerHTML = `<button type="button" aria-label="Close" id="teplive-lightbox-close"><i class="fas fa-times"></i></button><img alt="Zoom Preview" src=""/>`;
             document.body.appendChild(lb);
             const lbImg = lb.querySelector("img");
-            const closeLb = function () { lb.classList.remove("open"); document.body.style.overflow = ""; };
+            const closeLb = function () { lb.classList.remove("open"); document.body.classList.remove("tep-modal-open"); };
             lb.addEventListener("click", closeLb);
             document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && lb.classList.contains("open")) closeLb(); });
 
@@ -2620,11 +2659,13 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
                 if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
                 if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
                 img.addEventListener("click", function (ev) {
+                    const parentLink = img.closest("a");
+                    if (parentLink && parentLink.href && !/\.(jpe?g|png|webp|gif|bmp|avif)(\?|#|$)/i.test(parentLink.href) && parentLink.href.indexOf("blogger.googleusercontent.com") === -1) return;
                     ev.preventDefault();
                     ev.stopPropagation();
                     lbImg.src = img.currentSrc || img.src;
                     lb.classList.add("open");
-                    document.body.style.overflow = "hidden";
+                    document.body.classList.add("tep-modal-open");
                 });
             });
 
@@ -2644,13 +2685,13 @@ html body .community-join-wrapper .btn-join i { font-size: 17px; }
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () { mobileMenuContent.classList.add("open"); });
             });
-            document.body.style.overflow = "hidden";
+            document.body.classList.add("tep-modal-open");
         }
         function closeMenu() {
             if (!mobileMenu || !mobileMenuContent) return;
             mobileMenuContent.classList.remove("open");
             setTimeout(function () { mobileMenu.classList.remove("show"); mobileMenu.style.display = "none"; }, 300);
-            document.body.style.overflow = "";
+            document.body.classList.remove("tep-modal-open");
         }
         if (mobileBtns.length && closeBtn && mobileMenu) {
             mobileBtns.forEach(function (b) { b.addEventListener("click", openMenu); });
