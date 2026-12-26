@@ -1717,7 +1717,7 @@ html body .is-static-page .single-post-flex > aside {
                   '<div class="tep-hero2-main">' +
                     '<div class="tep-hero2-top">' +
                       '<article class="tep-lead">' +
-                        '<a href="' + esc(safeUrl(lead.u)) + '">' + heroPicTag(lead.i900, lead.t, 900, 563, true) + '<h2>' + esc(lead.t) + '</h2></a>' +
+                        '<a href="' + esc(safeUrl(lead.u)) + '"><span class="tep-img-wrap"><img src="' + esc(lead.i640) + '" srcset="' + esc(lead.i640) + ' 640w, ' + esc(lead.i900) + ' 900w" sizes="(max-width: 767px) 100vw, 640px" alt="' + esc(lead.t) + '" width="900" height="563" loading="eager" fetchpriority="high" decoding="async" class="tep-lcp-img"/></span><h2>' + esc(lead.t) + '</h2></a>' +
                         '<p>' + esc(lead.x) + '</p>' +
                       '</article>' +
                       '<div class="tep-mid">' +
@@ -1911,9 +1911,9 @@ html body .is-static-page .single-post-flex > aside {
           }
 
           Promise.all([
-              usePreFeed(window.__tepPreHero, "/feeds/posts/default?alt=json&max-results=15"),
-              usePreFeed(window.__tepPreEditors, "/feeds/posts/default/-/" + encodeURIComponent("এডিটর্স চয়েস") + "?alt=json&max-results=7").catch(function () { return []; })
-          ]).then(function (res) {
+    usePreFeed(window.__tepPreHero, "/feeds/posts/summary?alt=json&max-results=15"),
+    usePreFeed(window.__tepPreEditors, "/feeds/posts/summary/-/" + encodeURIComponent("এডিটর্স চয়েস") + "?alt=json&max-results=7").catch(function () { return []; })
+]).then(function (res) {
               const posts = res[0] || [];
               const editors = res[1] || [];
               if (posts.length >= 6) {
@@ -2097,11 +2097,12 @@ html body .is-static-page .single-post-flex > aside {
       };
 
       function extractUniqueEntries(data, excludeUrl) {
-          const out = [], seen = {};
-          const cleanCur = String(excludeUrl || location.href).split("?")[0].split("#")[0];
-          ((data && data.feed && data.feed.entry) || []).forEach(function (e) {
-              const u = getPostUrl(e);
-              const cleanU = String(u || "").split("?")[0].split("#")[0];
+    const out = [], seen = {};
+    const norm = function (x) { return String(x || "").split("?")[0].split("#")[0].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").toLowerCase(); };
+    const cleanCur = norm(excludeUrl || location.href);
+    ((data && data.feed && data.feed.entry) || []).forEach(function (e) {
+        const u = getPostUrl(e);
+        const cleanU = norm(u);
               if (!u || u === "#" || seen[cleanU] || cleanU === cleanCur) return;
               seen[cleanU] = 1;
               out.push({
@@ -2575,7 +2576,7 @@ if (document.getElementById("header-dynamic-posts") && window.screen && window.s
 
 // Analytics & Monetization triggers
           window.addEventListener("load", function () {
-              setTimeout(bootGA4, 1800);
+              setTimeout(bootGA4, 4000);
               setTimeout(bootMonetizationAndAnalytics, 3500);
               cleanupLegacyState();
               filterTopCategories();
@@ -2633,10 +2634,17 @@ if (document.getElementById("header-dynamic-posts") && window.screen && window.s
 
           // Single Post Enhancements: Matching First Image Dedup, Bengali Read Time, Progress Bar, Lightbox
           const postBody = document.getElementById("article-content");
-          const featuredImg = document.getElementById("article-image");
-          let progressBar = null;
+const featuredImg = document.getElementById("article-image");
+let progressBar = null;
 
-          if (postBody) {
+if (postBody) {
+    // Body-র ভেতরের H1 -> H2 (theme title-ই একমাত্র H1)
+    postBody.querySelectorAll("h1").forEach(function (h) {
+        const h2 = document.createElement("h2");
+        h2.innerHTML = h.innerHTML;
+        if (h.className) h2.className = h.className;
+        h.replaceWith(h2);
+    });
               if (featuredImg) {
                   const firstImg = postBody.querySelector("img");
                   if (firstImg) {
@@ -2798,7 +2806,7 @@ document.addEventListener("keydown", function (e) {
           }
 
           // Lazy Feeds (Viewport Triggered)
-          loadJobsSection();
+loadCategorySections();
           if (eduBox) {
               if (window.__tepPreEdu && typeof window.__tepPreEdu.then === "function") {
                   window.__tepPreEdu.then(function (data) {
