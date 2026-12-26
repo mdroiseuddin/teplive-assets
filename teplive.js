@@ -408,25 +408,35 @@
   .tep-car-prev { left: 8px; }
   .tep-car-next { right: 8px; }
   .tep-car-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 0; right: 0;
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      z-index: 2;
-  }
-  .tep-car-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 0;
-      padding: 0;
-      background: rgba(255, 255, 255, 0.5);
-      cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
-  }
-  .tep-car-dot.on { background: #fff; width: 18px; border-radius: 4px; }
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    z-index: 2;
+}
+.tep-car-dot {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+.tep-car-dot::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: width 0.2s ease, background 0.2s ease;
+}
+.tep-car-dot.on::after { background: #fff; width: 18px; border-radius: 4px; }
 
   .tep-tabs {
       border: 1px solid var(--border-color, #e5e7eb);
